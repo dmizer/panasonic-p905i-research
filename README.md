@@ -42,6 +42,53 @@ community are welcome.
 
 ## Project history
 
+### Historical origins — 2008
+
+The author's involvement with the Panasonic P905i dates
+back to 2008, when the handset was still in everyday use
+and Linux support for Japanese mobile phones was limited.
+
+Early research into the handset's USB capabilities resulted
+in a contribution to the libmtp device database under the
+username `dmizer`, identifying the Panasonic P905i's MTP
+interface as USB vendor ID `04da`, product ID `2145`.
+
+The original attribution survives in open-source code:
+
+    // Reported by dmizer
+    { "Panasonic", 0x04da, "P905i", 0x2145, DEVICE_FLAG_NONE },
+
+The subsequent Panasonic P906i entry credits a contributor
+named Taku, with whom the author recalls collaborating
+through a Japanese-language technical community.
+
+These contributions remain preserved in the source trees
+of libmtp, libgphoto2 and Calibre, providing a surviving
+record of early community-driven Linux support for
+Japanese feature phones.
+
+Historical references:
+
+- [libmtp historical Debian source archive](https://sources.debian.org/src/libmtp/1.0.3-1%2Bsqueeze2/src/music-players.h)
+- [libgphoto2 device database](https://github.com/gphoto/libgphoto2/blob/master/camlibs/ptp2/music-players.h)
+- [Calibre MTP device database](https://github.com/kovidgoyal/calibre/blob/master/src/calibre/devices/mtp/unix/upstream/music-players.h)
+
+The original community discussions have not been recovered.
+The source-code attribution is independently verifiable;
+the account of collaboration is based on the author's
+firsthand recollection.
+
+### Returning to the P905i — 2026
+
+Eighteen years later, following the discontinuation of
+FOMA and i-mode services, the author returned to the
+same handset with a different objective.
+
+Rather than making a contemporary Japanese mobile phone
+compatible with Linux, the challenge was now to understand
+and preserve an obsolete computing platform and explore
+ways to give it a useful second life.
+
 Research began with controlled ToruCa/card-content specimens to determine how the P905i browser handles `application/x-jam`, local URLs, and ordinary links. Those experiments isolated browser prompts and errors but did not demonstrate JAM execution, package retrieval, or local installation. An owner-performed microSD move/restore then established that the handset can export and restore an existing application; the handset-generated package and binding metadata are not treated as a supported developer import format.
 
 The project next mapped the i-appli store and JAM lifecycle from recovered firmware, including factory application packages, registration structures, native launch paths, and prelinked libraries. Host-only parser checks and static traces narrowed the workflow, but no supported offline path for registering an independently authored application was found. The current i-appli feasibility reports preserve this unresolved result rather than treating package-format compatibility as installation eligibility.
