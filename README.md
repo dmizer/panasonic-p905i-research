@@ -118,6 +118,47 @@ python3 -B -m unittest discover -s tests -p 'test_usb*.py' -v
 
 The privileged native VHCI integration is optional and Linux-specific; use only the isolated local virtual device. Follow the setup/teardown procedure in `firmware-analysis/P905I_USBIP.md`. It is not required to run synthetic descriptor/transport unit tests. The owner-supplied success record is preserved as a result; it is not claimed that the present host has re-run privileged VHCI.
 
+## Open research questions and collaboration
+
+We welcome contributions from researchers, former developers,
+hardware enthusiasts and Japanese feature-phone preservation
+projects.
+
+Areas of particular interest include:
+
+- Offline installation of newly authored DoJa/i-appli applications.
+- Restoration or emulation of i-mode services on original handsets.
+- Panasonic Java application metadata and registration architecture.
+- UniPhier SoC documentation and hardware specifications.
+- Original GPL source releases for Panasonic handsets.
+- Native Linux application development and execution.
+- Physical hardware observations and peripheral documentation.
+- Further development of the QEMU machine model.
+- Preservation of historical i-mode development tools and documentation.
+
+Researchers working on other Panasonic handsets or related
+UniPhier-based devices are particularly encouraged to get in
+touch. Findings from related models may help resolve outstanding
+questions about the P905i.
+
+Both successful and unsuccessful experiments are valuable.
+Please distinguish direct observations, emulation results,
+static analysis and unverified hypotheses when submitting
+findings.
+
+Historical documentation, technical references and firsthand
+knowledge from former handset or application developers are
+also welcome.
+
+Please use GitHub Issues for research findings, technical
+questions and proposed areas of collaboration. See
+CONTRIBUTING.md for contribution guidelines.
+
+The long-term goal is not simply to preserve the handset's
+original software, but to better understand the P905i as a
+computing platform and explore how it might remain useful
+beyond the lifetime of its original network services.
+
 ## Licensing and provenance
 
 QEMU board/device additions are provided as GPL-2.0-only, as selected for this project. Independent tools and tests are MIT-licensed. Research prose, curated inventories, and authored/generated demonstration images are CC-BY-4.0. Applicable source-file notices are retained; full license texts are in `LICENSES/`. The project does not relicense upstream dependencies or third-party material. Review `licensing/README.md` and the per-file manifest before redistribution. Extracted firmware binaries and Windows/Datalink payloads are withheld because exact redistribution rights, notices, or corresponding-source requirements were not established. Their hashes and provenance are listed separately.
