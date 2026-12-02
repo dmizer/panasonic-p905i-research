@@ -1,0 +1,25 @@
+ToruCa
+Version: 2.0
+Type: CARD
+
+URL: http://toruca-test.invalid/details.trc
+Data1: UDkwNWkgVG9ydUNhIFZpZXcgVGVzdA==
+Data2: RGV0YWlscyBvbmx5
+Data3: VGVzdA==
+Cat: 005D
+IP-ID: P905i-view-20261121
+Dist: 3
+
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="p905i-toruca-view-test"
+
+--p905i-toruca-view-test
+Content-Type: text/html; charset=Shift_JIS
+Content-Transfer-Encoding: 8bit
+
+<html><head><title>P905i ToruCa</title></head><body>
+<p>DETAILS BODY OK - •\Ž¦Šm”F</p>
+<object declare id="p905iview" data="http://toruca-test.invalid/p905iview.jam" type="application/x-jam"></object>
+<p><a ijam="#p905iview" href="http://toruca-test.invalid/fallback.html">TEST LINK - DO NOT SELECT</a></p>
+</body></html>
+--p905i-toruca-view-test--

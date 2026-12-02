@@ -1,0 +1,32 @@
+caller_elf	function	target	owner_elf	owner_soname	owner_range	dynamic_function_symbol	resolution	context
+libjamlib.so	FUN_49fdac50	0x4176f1f8	libpthread.so.0	libpthread.so.0	0x41768000-0x41776954	__pthread_mutex_lock	exact/range dynamic FUNC symbol __pthread_mutex_lock@0x4176f1f8	event callback/state helper
+libjamlib.so	FUN_49fdac50	0x4176f5ec	libpthread.so.0	libpthread.so.0	0x41768000-0x41776954	__pthread_mutex_unlock	exact/range dynamic FUNC symbol __pthread_mutex_unlock@0x4176f5ec	event completion helper
+libjamlib.so	FUN_49fe8ecc	0x41ec0744	libelibif.so	libelibif.so	0x41e98000-0x41f642b4		executable provider mapped; function name absent from available dynamic symbols	session/state query
+libjamlib.so	FUN_49fe8ecc	0x41ecf284	libelibif.so	libelibif.so	0x41e98000-0x41f642b4		executable provider mapped; function name absent from available dynamic symbols	ADF/session validation helper
+libjamlib.so	FUN_49fe8ecc	0x41ed7494	libelibif.so	libelibif.so	0x41e98000-0x41f642b4		executable provider mapped; function name absent from available dynamic symbols	request/session helper
+libjamlib.so	FUN_49fe9518	0x41775d70	libpthread.so.0	libpthread.so.0	0x41768000-0x41776954	__open	exact/range dynamic FUNC symbol __open@0x41775d70	POSIX open on cdf_cert path
+libjamlib.so	FUN_49fe9518	0x417751a0	libpthread.so.0	libpthread.so.0	0x41768000-0x41776954	__write	exact/range dynamic FUNC symbol __write@0x417751a0	POSIX write of certificate record
+libjamlib.so	FUN_49fe9518	0x41775300	libpthread.so.0	libpthread.so.0	0x41768000-0x41776954	__close	exact/range dynamic FUNC symbol __close@0x41775300	POSIX close
+libjamlib.so	FUN_49fe9518	0x4125d2f8	libc.so.6	libc.so.6	0x41248000-0x413edfc8	malloc	exact/range dynamic FUNC symbol malloc@0x4125d2f8	libc malloc
+libjamlib.so	FUN_49fe9518	0x41265e20	libc.so.6	libc.so.6	0x41248000-0x413edfc8	memset	exact/range dynamic FUNC symbol memset@0x41265e20	libc memset
+libjamlib.so	FUN_49fe9518	0x4125d6c0	libc.so.6	libc.so.6	0x41248000-0x413edfc8	__libc_free	exact/range dynamic FUNC symbol __libc_free@0x4125d6c0	libc free
+libjcl.so	FUN_4801e8a0	0x4160ba50	libres.so	libres.so	0x415f0000-0x4167bcd8		executable provider mapped; function name absent from available dynamic symbols	libres internal file helper; call arguments indicate JavaSys open
+libjcl.so	FUN_4801e8a0	0x4160bb48	libres.so	libres.so	0x415f0000-0x4167bcd8		executable provider mapped; function name absent from available dynamic symbols	libres internal record I/O helper; read/write role inferred from callers
+libjcl.so	FUN_4801e8a0	0x4160b988	libres.so	libres.so	0x415f0000-0x4167bcd8		executable provider mapped; function name absent from available dynamic symbols	libres internal handle close/release helper
+libjcl.so	FUN_4801e8a0	0x4160ba08	libres.so	libres.so	0x415f0000-0x4167bcd8		executable provider mapped; function name absent from available dynamic symbols	libres internal wrapper; delegates to libc lseek
+libjcl.so	FUN_4801e8a0	0x4160baac	libres.so	libres.so	0x415f0000-0x4167bcd8		executable provider mapped; function name absent from available dynamic symbols	libres internal read helper; semantics inferred from caller arguments
+libjcl.so	FUN_48025168	0x4127c2e8	libc.so.6	libc.so.6	0x41248000-0x413edfc8	getenv	exact/range dynamic FUNC symbol getenv@0x4127c2e8	libc getenv
+libjcl.so	FUN_48025168	0x41265f70	libc.so.6	libc.so.6	0x41248000-0x413edfc8	strlen	exact/range dynamic FUNC symbol strlen@0x41265f70	libc strlen
+libjcl.so	FUN_48025168	0x41264a10	libc.so.6	libc.so.6	0x41248000-0x413edfc8	sprintf	exact/range dynamic FUNC symbol sprintf@0x41264a10	libc sprintf
+libjcl.so	FUN_48025168	0x41265e20	libc.so.6	libc.so.6	0x41248000-0x413edfc8	memset	exact/range dynamic FUNC symbol memset@0x41265e20	libc memset
+libjcl.so	FUN_48025168	0x4129e7c8	libc.so.6	libc.so.6	0x41248000-0x413edfc8	snprintf	exact/range dynamic FUNC symbol snprintf@0x4129e7c8	libc snprintf
+libjcl.so	FUN_48025168	0x4160b460	libres.so	libres.so	0x415f0000-0x4167bcd8		executable provider mapped; function name absent from available dynamic symbols	libres internal helper; semantics unresolved
+libres.so	FUN_4160c2f8	0x4125a5f0	libc.so.6	libc.so.6	0x41248000-0x413edfc8	__open	exact/range dynamic FUNC symbol __open@0x4125a5f0	libc open; resource-store file open wrapper
+libres.so	FUN_4160de5c	0x4125a730	libc.so.6	libc.so.6	0x41248000-0x413edfc8	__read	exact/range dynamic FUNC symbol __read@0x4125a730	libc read; buffered resource-file read wrapper
+libres.so	FUN_4160dec0	0x4125a7d0	libc.so.6	libc.so.6	0x41248000-0x413edfc8	__write	exact/range dynamic FUNC symbol __write@0x4125a7d0	libc write; buffered resource-file write wrapper
+libres.so	FUN_4160c58c	0x412d73d0	libc.so.6	libc.so.6	0x41248000-0x413edfc8	__libc_fsync	exact/range dynamic FUNC symbol __libc_fsync@0x412d73d0	libc fsync; resource-handle close/finalize path
+libres.so	FUN_4160c58c	0x41259504	libc.so.6	libc.so.6	0x41248000-0x413edfc8	__errno_location	exact/range dynamic FUNC symbol __errno_location@0x41259504	libc errno accessor
+libres.so	FUN_4160de5c	0x41259504	libc.so.6	libc.so.6	0x41248000-0x413edfc8	__errno_location	exact/range dynamic FUNC symbol __errno_location@0x41259504	libc errno accessor for EINTR retry
+libres.so	FUN_4160dec0	0x41259504	libc.so.6	libc.so.6	0x41248000-0x413edfc8	__errno_location	exact/range dynamic FUNC symbol __errno_location@0x41259504	libc errno accessor for EINTR retry
+libres.so	FUN_4160ba08	0x4125a560	libc.so.6	libc.so.6	0x41248000-0x413edfc8	lseek	exact/range dynamic FUNC symbol lseek@0x4125a560	libc lseek; resource-handle positioning wrapper
+libres.so	FUN_4160b460	0x412bf1a0	libc.so.6	libc.so.6	0x41248000-0x413edfc8	mkdir	exact/range dynamic FUNC symbol mkdir@0x412bf1a0	libc mkdir; path/directory setup helper

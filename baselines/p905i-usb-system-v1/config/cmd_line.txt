@@ -1,0 +1,15 @@
+[options]
+default_devices = false
+tools = disabled
+guest_agent = disabled
+install_blobs = false
+werror = false
+fdt = enabled
+prefix = <build-prefix>
+auto_features = disabled
+docs = disabled
+wrap_mode = nodownload
+
+[properties]
+native_file = ['<build-dir>/config-meson.cross']
+

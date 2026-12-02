@@ -1,0 +1,28 @@
+category	record_va	value	name_va	name	classification	duplicate_name
+RTC	0xe7d51e90	0xe7c8e078	0xe7d4de2c	get_rtc_time	image-resident	no
+RTC	0xe7d51e98	0xe7c8f000	0xe7d4de3c	rtc_powon_check	image-resident	no
+RTC	0xe7d51ea0	0xe7c8f680	0xe7d4de4c	rtc_get_time_and_adjust	image-resident	no
+Ordinary peripheral communication	0xe7d51ef0	0xe7d18d4c	0xe7d4df1c	irda_notify_init	image-resident	no
+Ordinary peripheral communication	0xe7d51ef8	0xc0088e10	0xe7d4df30	proc_irda	ram-address-candidate	no
+Ordinary peripheral communication	0xe7d51f00	0xe7d18b20	0xe7d4df3c	irda_param_insert	image-resident	no
+Ordinary peripheral communication	0xe7d51f08	0xe7d18bfc	0xe7d4df50	irda_param_extract	image-resident	no
+Ordinary peripheral communication	0xe7d51f10	0xe7d18cdc	0xe7d4df64	irda_param_extract_all	image-resident	no
+Ordinary peripheral communication	0xe7d51f18	0xe7d1898c	0xe7d4df7c	irda_param_pack	image-resident	no
+Ordinary peripheral communication	0xe7d51f20	0xe7d18a50	0xe7d4df8c	irda_param_unpack	image-resident	no
+Ordinary peripheral communication	0xe7d52090	0xe7d10bdc	0xe7d4e33c	irda_init_max_qos_capabilies	image-resident	no
+Ordinary peripheral communication	0xe7d52098	0xe7d114ec	0xe7d4e35c	irda_qos_bits_to_value	image-resident	no
+Ordinary peripheral communication	0xe7d520a0	0xe7d14510	0xe7d4e374	irda_device_setup	image-resident	no
+Ordinary peripheral communication	0xe7d520a8	0xe7d14170	0xe7d4e388	irda_device_set_media_busy	image-resident	no
+Ordinary peripheral communication	0xe7d520b0	0xe7d1456c	0xe7d4e3a4	irda_device_txqueue_empty	image-resident	no
+Ordinary peripheral communication	0xe7d520b8	0xe7d14584	0xe7d4e3c0	irda_device_dongle_init	image-resident	no
+Ordinary peripheral communication	0xe7d520c0	0xe7d14608	0xe7d4e3d8	irda_device_dongle_cleanup	image-resident	no
+Ordinary peripheral communication	0xe7d520c8	0xe7d14644	0xe7d4e3f4	irda_device_register_dongle	image-resident	no
+Ordinary peripheral communication	0xe7d520d0	0xe7d146a8	0xe7d4e410	irda_device_unregister_dongle	image-resident	no
+Ordinary peripheral communication	0xe7d520d8	0xe7d14464	0xe7d4e430	irda_task_execute	image-resident	no
+Ordinary peripheral communication	0xe7d520e0	0xe7d14334	0xe7d4e444	irda_task_kick	image-resident	no
+Ordinary peripheral communication	0xe7d520e8	0xe7d142d4	0xe7d4e454	irda_task_next_state	image-resident	no
+Ordinary peripheral communication	0xe7d520f0	0xe7d14300	0xe7d4e46c	irda_task_delete	image-resident	no
+Timers	0xe7d52110	0xe7d10888	0xe7d4e4b0	irda_start_timer	image-resident	no
+Ordinary peripheral communication	0xe7d52110	0xe7d10888	0xe7d4e4b0	irda_start_timer	image-resident	no
+Ordinary peripheral communication	0xe7d52118	0xe7d1474c	0xe7d4e4c4	setup_dma	image-resident	no
+Power management	0xe7d521b0	0xe7c90940	0xe7d4e5e4	sock_wake_async	image-resident	no

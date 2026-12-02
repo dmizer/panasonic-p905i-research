@@ -1,0 +1,100 @@
+# Panasonic P905i offline research
+
+Independent, evidence-led research on the Panasonic / NTT DoCoMo P905i. The project examines whether the handset can be repurposed as an offline device, with a standalone desk clock as the motivating application. The current primary question is whether a newly authored DoJa/i-appli can be installed without the discontinued cellular service. Native firmware execution and QEMU bring-up remain supporting workstreams.
+
+The research package contains analysis reports and utilities, a 325-entry recovered Linux-kernel export inventory, frozen USB transport source/tests, a QEMU 10.0.13 source overlay and synthetic ARM guest regressions, and deterministic framebuffer clock demonstrations. It does **not** contain firmware images or extracted Panasonic/DoCoMo executable payloads.
+
+## Current status
+
+- **Offline new i-appli installation:** no supported, repeatable fresh-install route has been verified. Stock microSD move/restore was demonstrated for an already-installed application; that does not establish an import route for a new package. The i-mode browser path encountered service/UIM gating. The detailed records retain observations and limits.
+- **Firmware and kernel analysis:** the first-stage and resident IPLs, flash layout, update architecture, candidate Linux 2.4.20 payload, initialized RAM, and 325 exported kernel symbols have been analyzed. The kernel candidate's exact boundary and some mapping details remain provisional.
+- **Native Linux execution:** no deployment route for an independently produced native application has been verified. The stock IPL emulator intentionally stops at the first unsupported MMIO read (`0xd41901e4`) rather than guessing a value.
+- **QEMU:** QEMU 10.0.13 additions provide the strict `p905i` reference machine and separate experimental labs. USB, UART, GPIO, and framebuffer lab behavior is synthetic or evidence-bounded; passing a lab regression is not proof of corresponding handset behavior.
+- **USB:** host USB transport v1 and the system-mode USB/IP/VHCI synthetic integration are frozen baselines. Owner-supplied physical communication-mode descriptor and benign modem-query observations are recorded separately from emulation results. No firmware update or flash write was performed.
+- **Display clock:** an ARMv6 renderer produces deterministic `12:34:56 / 2026-12-02` framebuffer output. It does not use a verified P905i RTC, timer, or LCD driver path.
+
+## Project history
+
+Research began with controlled ToruCa/card-content specimens to determine how the P905i browser handles `application/x-jam`, local URLs, and ordinary links. Those experiments isolated browser prompts and errors but did not demonstrate JAM execution, package retrieval, or local installation. An owner-performed microSD move/restore then established that the handset can export and restore an existing application; the handset-generated package and binding metadata are not treated as a supported developer import format.
+
+The project next mapped the i-appli store and JAM lifecycle from recovered firmware, including factory application packages, registration structures, native launch paths, and prelinked libraries. Host-only parser checks and static traces narrowed the workflow, but no supported offline path for registering an independently authored application was found. The current i-appli feasibility reports preserve this unresolved result rather than treating package-format compatibility as installation eligibility.
+
+Owner-provided firmware captures enabled offline IPL, flash, Linux-kernel, update, USB, and native userspace research. A candidate kernel executable span and its runtime references yielded 325 recovered exports, while the exact payload boundary remains unconfirmed. Recovered evidence also informed a QEMU system-mode board model. The strict board remains fail-stop at unsupported hardware; separate synthetic peripherals and a deterministic ARM clock renderer support isolated development without selecting stock boot paths by guessed register values.
+
+The USB work produced a frozen host transport library and a synthetic USB/IP integration through the Linux VHCI/libusb stack. Physical handset observations were limited to documented, non-destructive communication-mode checks. The original flash captures and extracted proprietary binaries remain outside this repository.
+
+## Evidence conventions
+
+Reports separate: (1) direct binary or filesystem observations, (2) static reverse-engineering interpretations, (3) host emulation, (4) owner-supplied physical observations, and (5) unresolved hypotheses. Emulator peripherals are not physical-hardware claims unless the report explicitly cites corroborating register evidence. Negative results and uncertainty are intentionally retained. See `firmware-analysis/CHECKPOINT.md` for the latest checkpoint and links to the focused reports.
+
+## Contents
+
+- `firmware-analysis/` — IPL, flash, Linux kernel, USB, display/hinge, RTC/timer, native application, JAM and i-appli lifecycle research.
+- `firmware-analysis/derived/kernel-candidate/kernel-exports.tsv` — 325 recovered exports; candidate boundaries and mapping caveats are documented alongside it.
+- `firmware-analysis/derived/jam-library-analysis/` — prelinked library address and call-resolution inventories.
+- `baselines/usb-transport-v1/` — frozen transport API, synthetic virtual USB device and regression suite.
+- `baselines/p905i-usb-system-v1/` — frozen synthetic USB/IP/VHCI/QEMU integration snapshot and owner-provided host result record.
+- `qemu/` — authored QEMU 10.0.13 machine/device overlay, guest fixtures, and test runners.
+- `artifacts/clock/clock-480x854.png` — deterministic desk-clock framebuffer preview.
+- `artifacts/clock/framebuffer-pattern.png` — enlarged display of the 8×8 synthetic QEMU framebuffer capture; raw PPM is next to it.
+- `licensing/PUBLICATION_MANIFEST.csv` — per-file bytes, SHA-256, license category, and inclusion notes.
+- `licensing/EXTRACTED_BINARIES_WITHHELD.csv` — component-level extracted-binary inventory, hashes, provenance and withholding decision. No binary payloads are included.
+
+### Clock-renderer preview
+
+![Deterministic 480 by 854 ARMv6 clock renderer output](artifacts/clock/clock-480x854.png)
+
+### Synthetic framebuffer regression capture
+
+![Enlarged 8 by 8 QEMU framebuffer pattern capture](artifacts/clock/framebuffer-pattern.png)
+
+## Reproducible QEMU build
+
+The upstream QEMU source is not vendored. Obtain a clean QEMU **10.0.13** source release separately, verify it using the upstream release checks, and install its documented host build dependencies (including Python 3, Meson, Ninja, a C compiler, and GLib development files). The ARM guest regressions also require GNU ARM assembler/linker/objcopy tools; the clock renderer requires `arm-linux-gnueabi-gcc`. Pillow is needed only to regenerate PNG previews. Linux USB/IP/VHCI tests have additional host-kernel and permission prerequisites described in `firmware-analysis/P905I_USBIP.md`.
+
+From the repository root, set paths to the clean source and a new empty build directory:
+
+```sh
+QEMU_SRC=/path/to/qemu-10.0.13
+QEMU_BUILD=/path/to/p905i-qemu-build
+./qemu/apply-p905i.sh "$QEMU_SRC"
+mkdir -p "$QEMU_BUILD"
+./qemu/configure-build.sh "$QEMU_SRC" "$QEMU_BUILD"
+QEMU="$QEMU_BUILD/qemu-system-arm"
+"$QEMU" -M help | grep -E '^p905i(-display-lab|-gpio-lab)? '
+```
+
+Do not point the test runners at a stock handset or real flash device. The strict board and most native-board regressions require a user-provided, independently acquired **complete 128 MiB raw NOR image**. The image is not distributed. Put a private copy at `firmware-analysis/raw/dump_nor.bin` (ignored by Git) before running those tests. The scripts make disposable copies and check the known digest; keep the source image read-only. Some build/test records in the historical reports use the original private workspace paths; the commands below use only files in this repository.
+
+Run the self-contained synthetic-board regressions:
+
+```sh
+python3 -B qemu/tests/test_framebuffer_lab.py "$QEMU" --artifact /tmp/p905i-framebuffer.ppm
+python3 -B qemu/tests/test_clock_render.py "$QEMU" --artifact /tmp/p905i-clock.ppm --preview-png /tmp/p905i-clock.png
+```
+
+Run board regressions when the private NOR is present:
+
+```sh
+python3 -B qemu/tests/test_native.py "$QEMU"
+python3 -B qemu/tests/test_gpio_lab.py "$QEMU"
+python3 -B qemu/tests/test_uart_system.py "$QEMU"
+python3 -B qemu/tests/test_usb_system.py "$QEMU"
+```
+
+Run USB host-library tests from their baseline directory (requires PyUSB and the listed Python dependencies):
+
+```sh
+cd baselines/usb-transport-v1
+python3 -B -m unittest discover -s tests -p 'test_usb*.py' -v
+```
+
+The privileged native VHCI integration is optional and Linux-specific; use only the isolated local virtual device. Follow the setup/teardown procedure in `firmware-analysis/P905I_USBIP.md`. It is not required to run synthetic descriptor/transport unit tests. The owner-supplied success record is preserved as a result; it is not claimed that the present host has re-run privileged VHCI.
+
+## Licensing and provenance
+
+QEMU board/device additions are provided as GPL-2.0-only, as selected for this project. Independent tools and tests are MIT-licensed. Research prose, curated inventories, and authored/generated demonstration images are CC-BY-4.0. Applicable source-file notices are retained; full license texts are in `LICENSES/`. The project does not relicense upstream dependencies or third-party material. Review `licensing/README.md` and the per-file manifest before redistribution. Extracted firmware binaries and Windows/Datalink payloads are withheld because exact redistribution rights, notices, or corresponding-source requirements were not established. Their hashes and provenance are listed separately.
+
+## Exclusions
+
+See `licensing/EXCLUSIONS.md` for the publication boundary. In summary: no NOR/OneNAND/OOB dump, reconstructed firmware filesystem, extracted handset executable/library/JAM/JAR, proprietary SDK, Windows driver payload, private card data, credentials, photos, USB captures, or access-control bypass artifacts are published. Use only lawfully obtained local inputs, and do not commit them.

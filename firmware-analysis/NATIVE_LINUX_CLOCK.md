@@ -1,0 +1,67 @@
+# Panasonic P905i native Linux clock feasibility
+
+The [deployment follow-up](NATIVE_DEPLOYMENT.md) records the successful QEMU run, the stock syscall decoder and the next P905i deployment experiment. Current priorities and risk tolerance are in the [checkpoint](../CHECKPOINT.md#active-research-focus).
+
+A native clock can be developed on Ekibox for the stock P905i’s ARM Linux ABI. The recovered display server establishes that the stock Linux stack provides framebuffer access, and the recovered libc establishes a working design for the time syscall. The remaining handset blocker is a supported, reversible way to stage and start a native ELF under the stock kernel. A recovery procedure capable of restoring a failed firmware write also remains unverified. The clock project does not need a replacement kernel for host development.
+
+## Companion CD-ROM and matching source
+
+- The exact retail disc is **FOMA P905i用CD-ROM**. The Japanese manual, printed pp. 21–22, identifies the companion disc and directs readers to `GPL-LGPL等/readme.txt` for GPL/LGPL details. Its English edition calls the file Japanese-only. The Japanese PC connection chapter, pp. 379–383, describes the disc's Windows communication software and reference material. The recovered communications CAB and datalink installer do not establish the contents of the licensing folder. [DoCoMo Japanese manual](https://www.docomo.ne.jp/binary/pdf/support/manual/p905i/P905i_J_All.pdf) · [English manual](https://www.docomo.ne.jp/english/binary/pdf/support/trouble/manual/download/p905i/P905i_E_All.pdf) · [Japanese PC chapter](https://www.docomo.ne.jp/binary/pdf/support/manual/p905i/P905i_J_21.pdf)
+- Japanese marketplace indexes surfaced a listing named `NTTドコモ FOMA P905i用 CD-ROM ソフトウェア`. This is a physical-disc lead. Current seller availability, disc contents and a digital image are unverified. Searches for the exact title, manual path and P905i disc image returned no verifiable download. Direct Internet Archive catalog queries failed through the available browser, and the old Panasonic mobile GPL page could not be recovered through the Wayback views checked. The original disc, the actual Japanese readme bytes and any source-distribution instructions in that file remain unacquired. [Japanese listing index](https://paypayfleamarket.yahoo.co.jp/search/FOMA?page=2&withSpeller=0) · [Internet Archive catalog query](https://archive.org/search?query=P905i)
+- Searches for `UNIPHIER4M`, `MN2CS0036`, `3.3.1-7.0.24.custom`, and model-specific Panasonic and MontaVista GPL terms yielded no provenance-bearing release matching the recovered kernel. Panasonic presented its Linux phone work at the 2005 Embedded Linux Jamboree. The surviving case-study summary describes an earlier ARM9 handset example based on MontaVista CEE 3.1, Linux 2.4.20 and glibc 2.3. MontaVista's own announcement confirms the earlier P901i relationship. Neither identifies the exact P905i BSP. Panasonic's 930P and P-01J have separate source offers. Do not use either release as a P905i build or hardware reference without comparing its board and kernel details. [Panasonic presentation listing](https://zipper1957.gitbooks.io/elinux/content/en/dev_portals/Events/International_Technical_Jamboree/International_Technical_Jamboree.html) · [Case-study summary](https://llz383455526.gitbooks.io/elinux/content/en/dev_portals/Boot_Time/Pre_Linking/Pre_Linking.html) · [MontaVista announcement](https://www.mvista.com/en/about_press/detail/montavista-linux-powers-new-ntt-docomo-3g-phones-manufactured-by-nec-and-panasonic) · [930P source offer](https://broadband.mb.softbank.jp/mb/support/3G/product/930p/930p_caution.pdf) · [P-01J source offer](https://www.docomo.ne.jp/binary/pdf/support/manual/P-01J_J_QSG.pdf)
+
+A disc or a provenance-bearing copy of `GPL-LGPL等/readme.txt` is the most direct way to establish the actual source offer. If a source archive is recovered, match its board file, kernel release/configuration, module symbol versions and framebuffer headers against the dump before treating it as the shipping BSP. Source availability and native executable launch are independent questions.
+
+## Stock Linux interfaces
+
+Recovered from the main NOR Cramfs and raw kernel working copies. Program and library values below are ELF virtual addresses. Kernel addresses identify raw NOR offsets. Module symbol values are within the relocatable object. The [evidence appendix](native-clock-smoke/stock-evidence.md) records the exact addresses and reproduction commands.
+
+| Function | Confirmed static evidence | Consequence for a clock |
+| --- | --- | --- |
+| Framebuffer and X | Stock `Xfbdev` opens `/dev/fb0` read/write, requests fixed and variable screen info with `0x4602` and `0x4600`, and requests a shared, read/write `mmap` at file offset zero with the returned framebuffer length. Later path opens `/dev/fb1`. The server sends vendor setup request `0x4627` and LCD screen-mode request `0x462c`. Stock `xinitrc` runs the Panasonic `wm`. | An X client is the first candidate under stock userspace. Probe live geometry, visual, rotation, mapping and window-manager policy only after obtaining a supported launch route. A separate direct framebuffer client would require display ownership and coordination with the running X server. No mapping from `fb1` or `fb2` to a physical panel was established. |
+| RTC and system time | `/dev/rtc` is in the filesystem. Kernel initialization code reads `get_rtc_time` and registers a `driver/rtc` proc entry. Kernel exports include `rtc_get_time_and_adjust`. libc exports `gettimeofday` and `localtime`. | Read Linux wall time first, then use stock timezone semantics for a real clock. The connection between current Linux wall time and the time shown by the handset UI still needs a live comparison. The direct `/dev/rtc` userspace request layout and any vendor adjustments are unverified. |
+| Keypad and hinge | Stock Xfbdev opens `/dev/tty0` with flags `0x802` and issues console ioctls `0x5603` and `0x5608`. The Cramfs lists `/dev/keynt`, `/dev/keynt2` and `/dev/opncls`. | Use stock X events for the first key test. Key names, landscape mapping, hinge events and raw vendor key-node ABI remain unverified. The console trace does not identify which kernel node supplies handset keys. |
+| Backlight | `lcddrv.o` has ioctl dispatch and `p_lcd_backlight_bright_set`, `p_lcd_disp_on`, and `p_lcd_disp_off`; kernel diagnostics mention ambient-light behavior and the filesystem lists lamp nodes. | Start with the handset's existing brightness, blanking and dimming. The safe argument range, native client access and active lamp endpoint remain open. |
+| Idle and power | `/home/rc2` loads `lcddrv.o`, `ramoff.o` and `idle.o`. `idle.o` contains `ppm_idle_init` and `ppm_idle_judge`; `ramoff.o` imports `RTC_counter`. Other recovered device nodes cover battery info, charging and watchdog. | Retain stock idle, watchdog, charging and low-battery handling. A continuously visible clock may need stock power policy coordination. No safe inhibit or wake API and no live power behavior were established. |
+
+## Native ABI and toolchain
+
+- The board is `UNIPHIER4M`, a little-endian ARMv6 target with Panasonic Linux **2.4.20**, built using **MontaVista GCC 3.3.1-7.0.24.custom**. The stock userland includes 32-bit ARM ELF programs. `Xfbdev` is `ET_EXEC` with low-word flags `0x206` and interpreter `/lib/ld-linux.so.2`. The interpreter symlink and libc link resolve to the `2.3.2` builds. The mapped functions in Xfbdev resolve to addresses in the recovered prelinked glibc. [Board and kernel evidence](CUSTOM_FIRMWARE_FEASIBILITY.md#hardware-and-firmware-inventory) · Extracted library checksums (referenced artifact excluded from this release)
+- A GNU `readelf` descriptive label alone is ambiguous for these binaries. `gettimeofday@@GLIBC_2.0` uses the immediate ARM instruction `svc 0x90004e` at `0x412b78a0`, directly confirming the legacy ARM Linux syscall convention for this interface. A compatible dynamic build should use an APCS/GNU, soft-float toolchain and a matching vendor sysroot with the loader, libc and any X client headers/libraries needed. The original MontaVista toolchain and a matching development sysroot were not recovered. Modern Linux ARM libc and default EABI multilibs require separate compatibility work. The initial `-lgcc` link demonstrated an actual EABI5 multilib mismatch.
+- Installed **GNU Arm Embedded GCC 14.2.1** can build a freestanding, dependency-free probe using ARMv6 code generation and explicit OABI-style `svc` instructions. Its output has OSABI byte `0x61` and `e_flags=0x600`; stock Xfbdev has OSABI byte zero and flags `0x206`. The first probe therefore confirms code generation and syscall encoding, with acceptance by the P905i’s ELF loader still unverified. Probe source (referenced artifact excluded from this release)
+
+## Host-only smoke test
+
+From the project root, this builds a one-shot native ARM ELF using only `gettimeofday`, `write` and `exit`. It emits UTC to standard output, with no terminal modes, graphical operations, device nodes, network or filesystem writes in the program. The UTC choice isolates the syscall and formatting for the first test. The 32-bit time interface limits the probe to nonnegative timestamps through January 2038.
+
+```bash
+p905i_clock_build=$(mktemp -d)
+arm-none-eabi-gcc -O2 -marm -march=armv6 -mabi=apcs-gnu -mfloat-abi=soft \
+  -ffreestanding -fno-builtin -fno-unwind-tables -fno-asynchronous-unwind-tables \
+  -Wall -Wextra -Werror -DP905I_ARM_TEST -static -nostdlib \
+  -Wl,-e,_start,--build-id=none,-Ttext-segment=0x10000,-z,max-page-size=4096 \
+  firmware-analysis/native-clock-smoke/clock.c -o "$p905i_clock_build/clock.arm"
+arm-none-eabi-readelf -hlWAd "$p905i_clock_build/clock.arm"
+arm-none-eabi-nm -u "$p905i_clock_build/clock.arm"
+arm-none-eabi-objdump -d "$p905i_clock_build/clock.arm"
+sha256sum "$p905i_clock_build/clock.arm"
+```
+
+Ekibox built a **5,364-byte** ELF with entry `0x100ec`, a read/execute load segment at `0x10000`, and no interpreter, dynamic dependencies or undefined symbols. SHA-256 is `d82517242d174a7a62ca670b0fcf17ec5f74af2193e9542c33d47a9c1146e2f9` with the recorded compiler. Disassembly showed `svc 0x90004e`, `svc 0x900004` and `svc 0x900001`. The separate host-native build of the same formatter passed seven fixed cases across minute and day rollover and at `2147483647` seconds. [Test vectors and commands](native-clock-smoke/stock-evidence.md#formatter-test)
+
+QEMU’s ARM Linux user mode decodes the legacy SWI immediate. With QEMU 10.0.13 installed, `qemu-arm -cpu arm1136 -strace "$p905i_clock_build/clock.arm"` returned the host's UTC through syscall translation and exited zero. The stock P905i kernel, Panasonic drivers, RTC and power policy require separate testing. [Runtime result](NATIVE_DEPLOYMENT.md#armv6-run-on-ekibox) · [QEMU user-mode documentation](https://www.qemu.org/docs/master/user/main.html) · [QEMU ARM syscall decoder](https://github.com/qemu/qemu/blob/master/linux-user/arm/cpu_loop.c)
+
+## Native loading, development mode and recovery
+
+| Route | Evidence and conclusion |
+| --- | --- |
+| Native binaries during stock boot | BusyBox `inittab` calls `/etc/rc` and contains a respawning `/bin/sh`. The boot scripts bring up RFS, drivers and GUI. `chkconsole.sh` runs a vendor `chkcon` utility. The presence of an internal shell and console-related code establishes a boot-time runtime environment. Console attachment, access controls and an owner-facing development or launch procedure are unresolved. |
+| Standard USB or microSD | The retail manual documents PC communication and data exchange. Prior descriptor, datalink and filesystem research establishes transport for user objects and storage. No documented procedure reviewed stages and runs a native ARM ELF through those facilities. [Retail PC documentation](https://www.docomo.ne.jp/binary/pdf/support/manual/p905i/P905i_J_21.pdf) · [Existing transport research](DISPATCH_AND_TRANSPORT.md) |
+| Debug IPL | `0a3c:000d` was observed previously and is present in NOR. The existing research establishes raw preservation through a community extraction tool and finds no documented stock file service, Linux process launcher, or authenticated development boot workflow. The extraction result does not establish an IPL-to-Linux handoff or restoration capability. [P905i debug capability inventory](DEBUG_USB_RESEARCH.md) |
+| Official update and recovery | The official carrier updater applied model-specific firmware. The bulletin directs failures during rewriting to a repair counter. The retired public support route does not supply a documented offline image flasher, native development boot, or raw-dump restore. [DoCoMo update bulletin](https://www.docomo.ne.jp/english/binary/pdf/info/notice/page/p905i_software_071206.pdf) · [P905i support status](https://www.docomo.ne.jp/support/product/p905i/) |
+
+## Recommendation
+
+Develop the clock as a small process under the stock kernel and userspace. With ARM QEMU smoke testing complete, prioritize a P905i-native launch path before further UI work. The CD-ROM notice can independently move matching headers and sources forward. [Current deployment experiment](NATIVE_DEPLOYMENT.md#next-experiment)
+
+All three original firmware images passed their recorded SHA-256 checks. Analysis used working images and temporary host extractions. The handset and cable stayed disconnected. Original manifest (referenced artifact excluded from this release)

@@ -1,0 +1,3 @@
+# SPDX-License-Identifier: GPL-2.0-only
+CONFIG_P905I=y
+CONFIG_GENERIC_LOADER=y

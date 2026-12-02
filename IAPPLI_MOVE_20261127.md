@@ -1,0 +1,3 @@
+# microSD application move/restore observation
+
+The owner moved an already-installed, service-discontinued application to microSD using the stock handset menu, then restored it to handset storage and confirmed it launched. A read-only before/after comparison found the handset-generated encrypted application package and associated binding metadata changed with the move. Application title, card identifiers, capture paths, package hashes and personal card contents are omitted. This confirms the handset's own backup/restore lifecycle for an existing app; it does not establish a supported import route for a new DoJa application.

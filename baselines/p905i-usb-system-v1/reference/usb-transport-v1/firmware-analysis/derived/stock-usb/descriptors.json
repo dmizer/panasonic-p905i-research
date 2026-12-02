@@ -1,0 +1,703 @@
+[
+  {
+    "id": "ipl-observed",
+    "source": "raw NOR",
+    "offset": 89608,
+    "vid": 2620,
+    "pid": 13,
+    "usb_bcd": 272,
+    "device_bcd": 528,
+    "configuration": 1,
+    "configuration_bytes": 206,
+    "interface_count": 6,
+    "max_power_ma": 500,
+    "sha256": "e5d316b223fd468eb617e07ee739cb3d08403dafd32709f78dce1d8dc4d50a8f",
+    "interfaces": [
+      {
+        "number": 0,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 129,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "05 24 01 03 01",
+          "04 24 02 06",
+          "06 24 06 00 01 02",
+          "06 44 11 01 01 c0",
+          "06 44 12 01 90 91"
+        ]
+      },
+      {
+        "number": 1,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 130,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 3,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 2,
+        "alternate": 0,
+        "endpoint_count": 0,
+        "class_triplet": "0a 00 00",
+        "endpoints": [],
+        "records": []
+      },
+      {
+        "number": 2,
+        "alternate": 1,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 132,
+            "type": "isochronous",
+            "max_packet": 16,
+            "interval": 1
+          },
+          {
+            "address": 5,
+            "type": "isochronous",
+            "max_packet": 16,
+            "interval": 1
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 3,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 134,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "05 24 01 03 04",
+          "04 24 02 06",
+          "05 24 06 03 04",
+          "06 44 11 02 60 c0"
+        ]
+      },
+      {
+        "number": 4,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 135,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 8,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 5,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 137,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "04 24 06 05",
+          "05 44 11 05 02"
+        ]
+      }
+    ],
+    "device_hex": "12 01 10 01 ff ff ff 40 3c 0a 0d 00 10 02 01 02 03 01",
+    "configuration_hex": "09 02 ce 00 06 01 00 c0 fa 09 04 00 00 01 02 88 01 00 05 24 00 10 01 05 24 01 03 01 04 24 02 06 06 24 06 00 01 02 06 44 11 01 01 c0 06 44 12 01 90 91 07 05 81 03 10 00 10 09 04 01 00 02 0a 00 00 00 07 05 82 02 40 00 00 07 05 03 02 40 00 00 09 04 02 00 00 0a 00 00 00 09 04 02 01 02 0a 00 00 00 07 05 84 01 10 00 01 07 05 05 01 10 00 01 09 04 03 00 01 02 88 01 00 05 24 00 10 01 05 24 01 03 04 04 24 02 06 05 24 06 03 04 06 44 11 02 60 c0 07 05 86 03 10 00 10 09 04 04 00 02 0a 00 00 00 07 05 87 02 40 00 00 07 05 08 02 40 00 00 09 04 05 00 01 02 88 01 00 05 24 00 10 01 04 24 06 05 05 44 11 05 02 07 05 89 03 10 00 10"
+  },
+  {
+    "id": "early-communication-a",
+    "source": "raw NOR",
+    "offset": 959360,
+    "vid": 1242,
+    "pid": 8515,
+    "usb_bcd": 512,
+    "device_bcd": 256,
+    "configuration": 1,
+    "configuration_bytes": 206,
+    "interface_count": 6,
+    "max_power_ma": 500,
+    "sha256": "f3980d58cdd3c0f92ed39b409c5a134701ec83d58ddccc7fa0a5b2d769b54b09",
+    "interfaces": [
+      {
+        "number": 0,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 129,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "05 24 01 03 01",
+          "04 24 02 06",
+          "06 24 06 00 01 02",
+          "06 44 11 01 01 c0",
+          "06 44 12 01 90 91"
+        ]
+      },
+      {
+        "number": 1,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 130,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 3,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 2,
+        "alternate": 0,
+        "endpoint_count": 0,
+        "class_triplet": "0a 00 00",
+        "endpoints": [],
+        "records": []
+      },
+      {
+        "number": 2,
+        "alternate": 1,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 132,
+            "type": "isochronous",
+            "max_packet": 16,
+            "interval": 1
+          },
+          {
+            "address": 5,
+            "type": "isochronous",
+            "max_packet": 16,
+            "interval": 1
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 3,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 134,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "05 24 01 03 04",
+          "04 24 02 06",
+          "05 24 06 03 04",
+          "06 44 11 02 60 c0"
+        ]
+      },
+      {
+        "number": 4,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 135,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 8,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 5,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 137,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "04 24 06 05",
+          "05 44 11 05 02"
+        ]
+      }
+    ],
+    "device_hex": "12 01 00 02 ff ff ff 40 da 04 43 21 00 01 01 02 03 01",
+    "configuration_hex": "09 02 ce 00 06 01 00 c0 fa 09 04 00 00 01 02 88 01 00 05 24 00 10 01 05 24 01 03 01 04 24 02 06 06 24 06 00 01 02 06 44 11 01 01 c0 06 44 12 01 90 91 07 05 81 03 10 00 10 09 04 01 00 02 0a 00 00 00 07 05 82 02 40 00 00 07 05 03 02 40 00 00 09 04 02 00 00 0a 00 00 00 09 04 02 01 02 0a 00 00 00 07 05 84 01 10 00 01 07 05 05 01 10 00 01 09 04 03 00 01 02 88 01 00 05 24 00 10 01 05 24 01 03 04 04 24 02 06 05 24 06 03 04 06 44 11 02 60 c0 07 05 86 03 10 00 10 09 04 04 00 02 0a 00 00 00 07 05 87 02 40 00 00 07 05 08 02 40 00 00 09 04 05 00 01 02 88 01 00 05 24 00 10 01 04 24 06 05 05 44 11 05 02 07 05 89 03 10 00 10"
+  },
+  {
+    "id": "early-communication-b",
+    "source": "raw NOR",
+    "offset": 1234089,
+    "vid": 1242,
+    "pid": 8515,
+    "usb_bcd": 512,
+    "device_bcd": 256,
+    "configuration": 1,
+    "configuration_bytes": 206,
+    "interface_count": 6,
+    "max_power_ma": 100,
+    "sha256": "363ab4be48547455ad681a507432619c3b0c19072814f3c0b4af0a6d8f3a381b",
+    "interfaces": [
+      {
+        "number": 0,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 129,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "05 24 01 03 01",
+          "04 24 02 06",
+          "06 24 06 00 01 02",
+          "06 44 11 01 01 c0",
+          "06 44 12 01 90 91"
+        ]
+      },
+      {
+        "number": 1,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 130,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 3,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 2,
+        "alternate": 0,
+        "endpoint_count": 0,
+        "class_triplet": "0a 00 00",
+        "endpoints": [],
+        "records": []
+      },
+      {
+        "number": 2,
+        "alternate": 1,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 132,
+            "type": "isochronous",
+            "max_packet": 16,
+            "interval": 1
+          },
+          {
+            "address": 5,
+            "type": "isochronous",
+            "max_packet": 16,
+            "interval": 1
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 3,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 134,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "05 24 01 03 04",
+          "04 24 02 06",
+          "05 24 06 03 04",
+          "06 44 11 02 60 c0"
+        ]
+      },
+      {
+        "number": 4,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 135,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 8,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 5,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 137,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "04 24 06 05",
+          "05 44 11 05 02"
+        ]
+      }
+    ],
+    "device_hex": "12 01 00 02 ff ff ff 40 da 04 43 21 00 01 01 02 03 01",
+    "configuration_hex": "09 02 ce 00 06 01 00 c0 32 09 04 00 00 01 02 88 01 00 05 24 00 10 01 05 24 01 03 01 04 24 02 06 06 24 06 00 01 02 06 44 11 01 01 c0 06 44 12 01 90 91 07 05 81 03 10 00 10 09 04 01 00 02 0a 00 00 00 07 05 82 02 40 00 00 07 05 03 02 40 00 00 09 04 02 00 00 0a 00 00 00 09 04 02 01 02 0a 00 00 00 07 05 84 01 10 00 01 07 05 05 01 10 00 01 09 04 03 00 01 02 88 01 00 05 24 00 10 01 05 24 01 03 04 04 24 02 06 05 24 06 03 04 06 44 11 02 60 c0 07 05 86 03 10 00 10 09 04 04 00 02 0a 00 00 00 07 05 87 02 40 00 00 07 05 08 02 40 00 00 09 04 05 00 01 02 88 01 00 05 24 00 10 01 04 24 06 05 05 44 11 05 02 07 05 89 03 10 00 10"
+  },
+  {
+    "id": "early-mass",
+    "source": "raw NOR",
+    "offset": 1234397,
+    "vid": 1242,
+    "pid": 8516,
+    "usb_bcd": 512,
+    "device_bcd": 256,
+    "configuration": 1,
+    "configuration_bytes": 32,
+    "interface_count": 1,
+    "max_power_ma": 100,
+    "sha256": "a865f00bb45eb15acc35915029a7e0e3c10308ca1caaaf2ed1cddea4c0c1871c",
+    "interfaces": [
+      {
+        "number": 0,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "08 06 50",
+        "endpoints": [
+          {
+            "address": 130,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 3,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      }
+    ],
+    "device_hex": "12 01 00 02 00 00 00 40 da 04 44 21 00 01 01 02 03 01",
+    "configuration_hex": "09 02 20 00 01 01 00 c0 32 09 04 00 00 02 08 06 50 00 07 05 82 02 40 00 00 07 05 03 02 40 00 00"
+  },
+  {
+    "id": "linux-communication",
+    "source": "usbd.o .rodata",
+    "offset": 17,
+    "vid": 1242,
+    "pid": 8515,
+    "usb_bcd": 512,
+    "device_bcd": 256,
+    "configuration": 1,
+    "configuration_bytes": 183,
+    "interface_count": 5,
+    "max_power_ma": 100,
+    "sha256": "c701f6bd16386e0850b18c563f2fa49fc2bdb159a07d6b89fd816b0768efb413",
+    "interfaces": [
+      {
+        "number": 0,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 129,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "05 24 01 03 01",
+          "04 24 02 06",
+          "05 24 06 00 01",
+          "06 44 11 02 01 c0"
+        ]
+      },
+      {
+        "number": 1,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 130,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 3,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 2,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 134,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "05 24 01 03 03",
+          "04 24 02 06",
+          "05 24 06 02 03",
+          "06 44 11 02 60 c0"
+        ]
+      },
+      {
+        "number": 3,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "0a 00 00",
+        "endpoints": [
+          {
+            "address": 135,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 8,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      },
+      {
+        "number": 4,
+        "alternate": 0,
+        "endpoint_count": 1,
+        "class_triplet": "02 88 01",
+        "endpoints": [
+          {
+            "address": 137,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          }
+        ],
+        "records": [
+          "05 24 00 10 01",
+          "04 24 06 04",
+          "05 44 11 05 02"
+        ]
+      }
+    ],
+    "device_hex": "12 01 00 02 ff ff ff 40 da 04 43 21 00 01 01 02 03 01",
+    "configuration_hex": "09 02 b7 00 05 01 00 c0 32 08 0b 00 02 02 88 01 00 09 04 00 00 01 02 88 01 00 05 24 00 10 01 05 24 01 03 01 04 24 02 06 05 24 06 00 01 06 44 11 02 01 c0 07 05 81 03 10 00 10 09 04 01 00 02 0a 00 00 00 07 05 82 02 40 00 00 07 05 03 02 40 00 00 08 0b 02 02 02 88 01 00 09 04 02 00 01 02 88 01 00 05 24 00 10 01 05 24 01 03 03 04 24 02 06 05 24 06 02 03 06 44 11 02 60 c0 07 05 86 03 10 00 10 09 04 03 00 02 0a 00 00 00 07 05 87 02 40 00 00 07 05 08 02 40 00 00 09 04 04 00 01 02 88 01 00 05 24 00 10 01 04 24 06 04 05 44 11 05 02 07 05 89 03 10 00 10",
+    "capture_descriptors": [
+      1,
+      2
+    ]
+  },
+  {
+    "id": "linux-mass",
+    "source": "usbd.o .rodata",
+    "offset": 369,
+    "vid": 1242,
+    "pid": 8516,
+    "usb_bcd": 512,
+    "device_bcd": 256,
+    "configuration": 1,
+    "configuration_bytes": 32,
+    "interface_count": 1,
+    "max_power_ma": 100,
+    "sha256": "a865f00bb45eb15acc35915029a7e0e3c10308ca1caaaf2ed1cddea4c0c1871c",
+    "interfaces": [
+      {
+        "number": 0,
+        "alternate": 0,
+        "endpoint_count": 2,
+        "class_triplet": "08 06 50",
+        "endpoints": [
+          {
+            "address": 130,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 3,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      }
+    ],
+    "device_hex": "12 01 00 02 00 00 00 40 da 04 44 21 00 01 01 02 03 01",
+    "configuration_hex": "09 02 20 00 01 01 00 c0 32 09 04 00 00 02 08 06 50 00 07 05 82 02 40 00 00 07 05 03 02 40 00 00"
+  },
+  {
+    "id": "linux-mtp",
+    "source": "usbd.o .rodata",
+    "offset": 422,
+    "vid": 1242,
+    "pid": 8517,
+    "usb_bcd": 512,
+    "device_bcd": 256,
+    "configuration": 1,
+    "configuration_bytes": 39,
+    "interface_count": 1,
+    "max_power_ma": 100,
+    "sha256": "e85162ac5acdb602dadd7af3b673e65600535b8a956f7b49870769fdd7277a51",
+    "interfaces": [
+      {
+        "number": 0,
+        "alternate": 0,
+        "endpoint_count": 3,
+        "class_triplet": "00 00 00",
+        "endpoints": [
+          {
+            "address": 129,
+            "type": "interrupt",
+            "max_packet": 16,
+            "interval": 16
+          },
+          {
+            "address": 130,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          },
+          {
+            "address": 3,
+            "type": "bulk",
+            "max_packet": 64,
+            "interval": 0
+          }
+        ],
+        "records": []
+      }
+    ],
+    "device_hex": "12 01 00 02 ff 00 00 40 da 04 45 21 00 01 01 02 03 01",
+    "configuration_hex": "09 02 27 00 01 01 00 c0 32 09 04 00 00 03 00 00 00 00 07 05 81 03 10 00 10 07 05 82 02 40 00 00 07 05 03 02 40 00 00"
+  }
+]

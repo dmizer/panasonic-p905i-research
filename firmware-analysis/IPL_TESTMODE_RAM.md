@@ -1,0 +1,34 @@
+# P905i resident TESTMODE and IPL RAM transfer
+
+The one-shot TESTMODE request boots the stock Linux 2.4.20 kernel with a mode tag consumed by the kernel, LCD driver and MAW. MAW contains a separately guarded serial shell facility. The IPL also implements an authenticated pre-Linux RAM execution handoff. The existence of either facility leaves its authorized host workflow and external accessibility open.
+
+## Resident TESTMODE
+
+Addresses in early boot and kernel rows are raw NOR offsets. MAW addresses are ELF virtual addresses. LCD addresses are relative to the module's `.text` section.
+
+| Component | Static evidence | Capability and limit |
+| --- | --- | --- |
+| First-stage IPL and resident NOR continuation | The previously traced one-shot marker branches through `0xcfa0–0xcfbc → 0xe268`. At `0xe2f0` the IPL copies the eight-byte `TESTMODE` literal into the boot mailbox. The continuation `0xe3ac → 0xe410 → 0x100000` reaches `0x1023c4`, then `0x10244c → 0x102460` branches to the stock kernel at `0x07b40000`. | The traced mode uses the ordinary Linux entry. The separate early NOR diagnostic code previously identified by its banner has no established call edge from this marker. |
+| Stock kernel | Board init at `0x07b47e60` calls `0x07b47ec4`, which maps the eight-byte mailbox. It distinguishes `NORMMODE`, `TESTMODE`, `TSTMODE2` and `STANDBY1`. The TESTMODE compare and store at `0x07b47f1c–0x07b47f4c` record mode 1. | The kernel recognizes the mode explicitly. This store alone does not establish a separate diagnostic transport. |
+| `lcddrv.o` | `init_module` at `0x3260` maps the same mailbox at `0x3ea0`. TESTMODE, TSTMODE2 and STANDBY1 converge on setting `g_lcd_bootflg` to 1 at `0x3ecc–0x3ed4`. In `p_lcd_disp_hwon` the test at `0xff80–0xff8c` skips the following backlight setup call when the flag is nonzero. | The mode changes actual display initialization behavior. A dedicated test screen or keypad-driven diagnostic menu was not established by this branch. |
+| MAW boot-mode handling | `0xd050` reads the mailbox via `Hcm_memory_dump` at `0x17d58`, whose device literal is `/dev/mtdnvm0`. The compare at `0xd0c4–0xd0d0` recognizes TESTMODE as 1. Callers at `0xf0a8` and `0x14120` publish a distinct mode-dependent status through MAW's internal message path. | Stock userspace observes and reports the mode through an existing device interface. This trace establishes a mailbox read. A separate TESTMODE app list or executable import remains unverified. |
+| MAW serial console and local IPC | The dispatch table at `0x19c34` references `0x133c8`. A state-change check and the call at `0x13424` to a veneer for `TM_CheckConsoleState` precede the child path at `0x13458`. The argument setup at `0x1347c–0x134a8` identifies stock `agetty`, `/bin/sh`, `ttyS0` and `115200`. `TM_CheckConsoleState` at `0x1914c` uses the local client at `0x191e4`, which creates an AF_UNIX stream and uses `/tmp/tm_socket`. MAW also exports challenge, response, console-password and socket wrappers. | This is evidence of a guarded native shell facility over a Linux UART and local test-service IPC. Automatic launch in TESTMODE, the socket server's startup conditions, and routing of `ttyS0` to accessible pins are unresolved. The IPC address is local and gives no evidence of a USB or TCP console. |
+
+The main NOR Cramfs contains an ARM `/sbin/agetty` and two test-related secure-module candidates. `drivers/secure/TmSap.eax` starts with `SAPP` and the label `TM SA 07/09/11`. `drivers/secure/TmSlib.eax` starts with `SLIB` and `TM_SEC_LIB 07/09/11`. These are container identifications. Their active relationship to the MAW socket and their executable entry points remain unverified. The Linux serial driver already registers line 0, but its electrical or connector routing remains open. [Stock serial registration](UART_FEASIBILITY.md) · [Prior IPL diagnostic serial trace](FOMA_EXTERNAL_CONNECTOR.md)
+
+## IPL RAM transfer and execution
+
+| Operation | Static finding |
+| --- | --- |
+| Session admission and data transfer | The stock IPL restricted-session gate precedes the transfer dispatcher. The direct copy at `0xde80` consumes host bytes and addresses volatile RAM. It has length parity and destination checks with diagnostics. The traced error paths do not establish a hard rejection or a complete bounds policy. No persistent media call occurs in the direct copy. |
+| Subsequent execution | The transfer handler at `0xdf2c–0xdf44` records when data is addressed to the alternate entry used by the handoff. The distinct dispatch branch at `0xd93c` calls `0xdf70`, which reads that same session flag and selects one of the two fixed branch veneers at `0xe404` and `0xe408`. The veneers load the CPU program counter from fixed RAM-entry literals. This connects received host data to a stock temporary execution path. |
+| Loader contract | The direct path copies bytes and branches before Linux. The traced handoff contains no ELF parsing, Linux process creation or relocation. Stock session admission still applies. The expected service-stage artifact, any additional policy outside the traced path, and an authorized exact-model host client remain unknown. The Linux timestamp probe expects kernel services and has no established way to run at this entry. |
+| Persistent update | The independent `IPLDELTA` branch starts a resident NOR updater with its own USB package receiver and RAM buffer. The carrier `AIRDELTA` branch reads internal OneNAND staging. The direct RAM upload and execution path remains a separate service operation. [Resident USB programming path](IPL_SERVICE_LIFECYCLE.md#resident-usb-programming-path) |
+
+The strongest conclusion for deployment is that the retail firmware contains two different native execution facilities. The Linux one is tied to MAW's guarded serial-console state. The IPL one executes a pre-Linux service stage in RAM after stock admission. Neither provides a verified, authorized way to launch a new Linux executable from the host today.
+
+## Evidence and verification
+
+Read-only Ghidra exports were taken from the existing `P905iNOR/kernel-tail.bin` and `P905iELF/maw` projects. The kernel project maps raw NOR offsets plus `0xe0000000`. GNU ARM disassembly cross-checked the IPL branches at raw offsets, the MAW ARM/Thumb veneers and the LCD object's relocations. Ghidra did not recover containing functions at every MAW anchor, so those claims use GNU disassembly and the ELF literals. The MAW import is prelinked. The serial child argument evidence is stronger than automatic external-call names for the veneers. This pass used static evidence only. Kernel export (referenced artifact excluded from this release) · MAW export (referenced artifact excluded from this release) · NOR Cramfs member listing (referenced artifact excluded from this release)
+
+No handset was connected and no TESTMODE request, flash operation, or debug-cable change was made.
