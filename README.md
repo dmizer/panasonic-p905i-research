@@ -1,6 +1,8 @@
 # Panasonic P905i offline research
 
-Independent, evidence-led research on the Panasonic / NTT DoCoMo P905i. The project examines whether the handset can be repurposed as an offline device, with a standalone desk clock as the motivating application. The current primary question is whether a newly authored DoJa/i-appli can be installed without the discontinued cellular service. Native firmware execution and QEMU bring-up remain supporting workstreams.
+This repository is a reproducible, evidence-led investigation of the Panasonic / NTT DoCoMo P905i and the feasibility of repurposing it as an offline device. The motivating end use is a standalone desk clock. The central application question remains open: can an independently authored DoJa/i-appli be installed without the discontinued cellular service? Native Linux deployment is a separate, still-unverified route.
+
+The project preserves evidence, test code, and negative results so other researchers can reproduce the work and challenge its interpretations. It does not publish firmware dumps, extracted proprietary binaries, personal handset data, credentials, or material for bypassing access controls. Experimental QEMU devices demonstrate bounded synthetic behavior; they do not claim that the corresponding physical hardware has been fully modeled.
 
 The research package contains analysis reports and utilities, a 325-entry recovered Linux-kernel export inventory, frozen USB transport source/tests, a QEMU 10.0.13 source overlay and synthetic ARM guest regressions, and deterministic framebuffer clock demonstrations. It does **not** contain firmware images or extracted Panasonic/DoCoMo executable payloads.
 
@@ -50,21 +52,35 @@ Reports separate: (1) direct binary or filesystem observations, (2) static rever
 
 ## Reproducible QEMU build
 
-The upstream QEMU source is not vendored. Obtain a clean QEMU **10.0.13** source release separately, verify it using the upstream release checks, and install its documented host build dependencies (including Python 3, Meson, Ninja, a C compiler, and GLib development files). The ARM guest regressions also require GNU ARM assembler/linker/objcopy tools; the clock renderer requires `arm-linux-gnueabi-gcc`. Pillow is needed only to regenerate PNG previews. Linux USB/IP/VHCI tests have additional host-kernel and permission prerequisites described in `firmware-analysis/P905I_USBIP.md`.
+The upstream QEMU source is not vendored. The overlay is tested against the official **QEMU 10.0.13** release. Install Python 3, Meson 1.5 or newer, Ninja, a C compiler, GLib development headers, and libfdt development headers (`libfdt-dev` on Debian). ARM guest tests require GNU ARM assembler/linker/objcopy tools; the clock renderer also requires `arm-linux-gnueabi-gcc`. Pillow is needed only to regenerate PNG previews. Linux USB/IP/VHCI tests have additional host-kernel and permission prerequisites described in `firmware-analysis/P905I_USBIP.md`.
 
-From the repository root, set paths to the clean source and a new empty build directory:
+On Debian, the primary build/test packages are available as `build-essential python3 python3-venv meson ninja-build libglib2.0-dev libfdt-dev gcc-arm-linux-gnueabi binutils-arm-linux-gnueabi`; install them with the system's normal package manager before building.
+
+The release tarball and detached signature are available from [QEMU's official download site](https://www.qemu.org/download/). Verify the signing key fingerprint (`CEAC C9E1 5534 EBAB B82D 3FA0 3353 C9CE F108 B584`) against that page before trusting it. The commands below download and check the release, extract a clean source tree, apply only this repository's overlay, and configure a new build directory. They assume Debian-style host dependencies are installed and that no cross-compilation `PKG_CONFIG_*` overrides are required:
 
 ```sh
-QEMU_SRC=/path/to/qemu-10.0.13
-QEMU_BUILD=/path/to/p905i-qemu-build
+VALIDATION_ROOT=/tmp/p905i-qemu-build
+mkdir -p "$VALIDATION_ROOT/download" "$VALIDATION_ROOT/source" "$VALIDATION_ROOT/build"
+cd "$VALIDATION_ROOT/download"
+curl -fLO https://download.qemu.org/qemu-10.0.13.tar.xz
+curl -fLO https://download.qemu.org/qemu-10.0.13.tar.xz.sig
+gpg --keyserver hkps://keys.openpgp.org --recv-keys CEACC9E15534EBABB82D3FA03353C9CEF108B584
+gpg --fingerprint CEACC9E15534EBABB82D3FA03353C9CEF108B584
+gpg --verify qemu-10.0.13.tar.xz.sig qemu-10.0.13.tar.xz
+tar -xJf qemu-10.0.13.tar.xz -C "$VALIDATION_ROOT/source"
+QEMU_SRC="$VALIDATION_ROOT/source/qemu-10.0.13"
+QEMU_BUILD="$VALIDATION_ROOT/build"
+cd /path/to/panasonic-p905i-research
+unset PKG_CONFIG_PATH PKG_CONFIG_LIBDIR PKG_CONFIG_SYSROOT_DIR
 ./qemu/apply-p905i.sh "$QEMU_SRC"
-mkdir -p "$QEMU_BUILD"
 ./qemu/configure-build.sh "$QEMU_SRC" "$QEMU_BUILD"
 QEMU="$QEMU_BUILD/qemu-system-arm"
 "$QEMU" -M help | grep -E '^p905i(-display-lab|-gpio-lab)? '
 ```
 
-Do not point the test runners at a stock handset or real flash device. The strict board and most native-board regressions require a user-provided, independently acquired **complete 128 MiB raw NOR image**. The image is not distributed. Put a private copy at `firmware-analysis/raw/dump_nor.bin` (ignored by Git) before running those tests. The scripts make disposable copies and check the known digest; keep the source image read-only. Some build/test records in the historical reports use the original private workspace paths; the commands below use only files in this repository.
+`configure-build.sh` uses the ARM system-emulator configuration recorded in that script, enables TCG and FDT, and invokes Ninja. The build directory must be empty. If the host lacks `libfdt-dev`, install that development dependency or supply its headers and library through the compiler's normal include/library flags; the clean validation used an isolated Debian `libfdt-dev` 1.7.2 package because the host package was not installed. Do not leave unrelated `PKG_CONFIG_PATH`, `PKG_CONFIG_LIBDIR`, or `PKG_CONFIG_SYSROOT_DIR` values set when configuring against host libraries.
+
+Do not point the test runners at a stock handset or real flash device. The strict board and most native-board regressions require a user-provided, independently acquired **complete 128 MiB raw NOR image**. The image is not distributed. Either set `P905I_NOR=/path/to/private/dump_nor.bin` or put a private copy at `firmware-analysis/raw/dump_nor.bin` (ignored by Git). The scripts make disposable copies and check the known digest; keep the source image read-only. Some build/test records in the historical reports use the original private workspace paths; the commands below use only files in this repository.
 
 Run the self-contained synthetic-board regressions:
 
@@ -76,6 +92,7 @@ python3 -B qemu/tests/test_clock_render.py "$QEMU" --artifact /tmp/p905i-clock.p
 Run board regressions when the private NOR is present:
 
 ```sh
+export P905I_NOR=/path/to/private/dump_nor.bin
 python3 -B qemu/tests/test_native.py "$QEMU"
 python3 -B qemu/tests/test_gpio_lab.py "$QEMU"
 python3 -B qemu/tests/test_uart_system.py "$QEMU"
@@ -90,6 +107,27 @@ python3 -B -m unittest discover -s tests -p 'test_usb*.py' -v
 ```
 
 The privileged native VHCI integration is optional and Linux-specific; use only the isolated local virtual device. Follow the setup/teardown procedure in `firmware-analysis/P905I_USBIP.md`. It is not required to run synthetic descriptor/transport unit tests. The owner-supplied success record is preserved as a result; it is not claimed that the present host has re-run privileged VHCI.
+
+## Open research questions
+
+- Is there a supported, repeatable offline installation route for a newly authored DoJa application, beyond moving/restoring an application already registered on the handset?
+- What precise boot hardware behavior is represented by the unresolved reset-time access at `0xd41901e4`, and how far can ordinary stock Linux boot proceed once that behavior is established from evidence?
+- Can the provisional kernel payload boundary and runtime mapping be confirmed independently, and can missing timer, RTC, hinge, display, and interrupt behavior be modeled from recovered evidence?
+- Can a native P905i application be deployed through a supported interface, or will a different firmware path be needed? What minimum deployment and recovery requirements would then apply?
+
+These are questions, not claims that a path exists. Track new evidence in the focused reports and checkpoint; retain uncertainty when the available artifacts do not settle an issue.
+
+## Collaboration
+
+Contributions that improve reproducibility, correct a finding, or add independently authored tests are welcome. Before opening an issue or pull request:
+
+- State whether evidence is a direct artifact observation, static interpretation, host-emulation result, or owner-supplied physical observation.
+- Include exact commands, tool versions, input hashes, and outputs needed to reproduce the result. Keep privately acquired firmware and handset captures outside the repository.
+- Label assumptions and unresolved behavior. Do not present synthetic lab behavior as confirmed handset behavior.
+- Preserve security checks and authorization behavior; do not submit bypass instructions, credentials, private user data, or proprietary firmware payloads.
+- Review `CONTRIBUTING.md`, `licensing/EXCLUSIONS.md`, and the publication manifest before proposing files.
+
+The repository remains private until the owner explicitly approves public release. A contribution is not permission to change that visibility.
 
 ## Licensing and provenance
 
