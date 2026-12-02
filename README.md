@@ -1,8 +1,32 @@
 # Panasonic P905i offline research
 
-Independent, evidence-led research on the Panasonic / NTT DoCoMo P905i. The project examines whether the handset can be repurposed as an offline device, with a standalone desk clock as the motivating application. The current primary question is whether a newly authored DoJa/i-appli can be installed without the discontinued cellular service. Native firmware execution and QEMU bring-up remain supporting workstreams.
+Panasonic P905i — Research, Emulation and Preservation
 
-The research package contains analysis reports and utilities, a 325-entry recovered Linux-kernel export inventory, frozen USB transport source/tests, a QEMU 10.0.13 source overlay and synthetic ARM guest regressions, and deterministic framebuffer clock demonstrations. It does **not** contain firmware images or extracted Panasonic/DoCoMo executable payloads.
+All I wanted was a clock.
+
+An independent technical research and digital preservation project investigating the Panasonic P905i, a Japanese NTT DoCoMo FOMA handset released in 2007.
+
+Following the discontinuation of FOMA and i-mode services, this project explores the possibility of returning the handset to useful service as an independently programmable offline device.
+
+Research areas include:
+
+Panasonic UniPhier hardware architecture.
+
+Bootloader, firmware and flash organization.
+
+Embedded Linux kernel reverse engineering.
+
+USB communication and host-side tooling.
+
+Native ARMv6 application development.
+
+QEMU system emulation.
+
+DoJa/i-appli application storage and installation.
+
+The original motivation was to repurpose the handset as a standalone desk clock. What began as a seemingly modest undertaking has since developed into a much broader effort to document, understand and preserve the P905i computing platform.
+
+Contributions, additional hardware documentation and collaboration with the Japanese feature-phone preservation community are welcome.
 
 ## Current status
 
