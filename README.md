@@ -1,10 +1,35 @@
-# Panasonic P905i offline research
+# Panasonic P905i — Research, Emulation and Preservation
 
-This repository is a reproducible, evidence-led investigation of the Panasonic / NTT DoCoMo P905i and the feasibility of repurposing it as an offline device. The motivating end use is a standalone desk clock. The central application question remains open: can an independently authored DoJa/i-appli be installed without the discontinued cellular service? Native Linux deployment is a separate, still-unverified route.
+*All I wanted was a clock.*
 
-The project preserves evidence, test code, and negative results so other researchers can reproduce the work and challenge its interpretations. It does not publish firmware dumps, extracted proprietary binaries, personal handset data, credentials, or material for bypassing access controls. Experimental QEMU devices demonstrate bounded synthetic behavior; they do not claim that the corresponding physical hardware has been fully modeled.
+An independent technical research and digital preservation
+project investigating the Panasonic P905i, a Japanese
+NTT DoCoMo FOMA handset released in 2007.
 
-The research package contains analysis reports and utilities, a 325-entry recovered Linux-kernel export inventory, frozen USB transport source/tests, a QEMU 10.0.13 source overlay and synthetic ARM guest regressions, and deterministic framebuffer clock demonstrations. It does **not** contain firmware images or extracted Panasonic/DoCoMo executable payloads.
+Following the discontinuation of FOMA and i-mode services,
+this project explores the possibility of returning the
+handset to useful service as an independently programmable
+offline device.
+
+Research areas include:
+
+- Panasonic UniPhier hardware architecture.
+- Bootloader, firmware and flash organization.
+- Embedded Linux kernel reverse engineering.
+- USB communication and host-side tooling.
+- Native ARMv6 application development.
+- QEMU system emulation.
+- DoJa/i-appli application storage and installation.
+
+The original motivation was to repurpose the handset as a
+standalone desk clock. What began as a seemingly modest
+undertaking has since developed into a much broader effort
+to document, understand and preserve the P905i computing
+platform.
+
+Contributions, additional hardware documentation and
+collaboration with the Japanese feature-phone preservation
+community are welcome.
 
 ## Current status
 
@@ -108,26 +133,46 @@ python3 -B -m unittest discover -s tests -p 'test_usb*.py' -v
 
 The privileged native VHCI integration is optional and Linux-specific; use only the isolated local virtual device. Follow the setup/teardown procedure in `firmware-analysis/P905I_USBIP.md`. It is not required to run synthetic descriptor/transport unit tests. The owner-supplied success record is preserved as a result; it is not claimed that the present host has re-run privileged VHCI.
 
-## Open research questions
+## Open research questions and collaboration
 
-- Is there a supported, repeatable offline installation route for a newly authored DoJa application, beyond moving/restoring an application already registered on the handset?
-- What precise boot hardware behavior is represented by the unresolved reset-time access at `0xd41901e4`, and how far can ordinary stock Linux boot proceed once that behavior is established from evidence?
-- Can the provisional kernel payload boundary and runtime mapping be confirmed independently, and can missing timer, RTC, hinge, display, and interrupt behavior be modeled from recovered evidence?
-- Can a native P905i application be deployed through a supported interface, or will a different firmware path be needed? What minimum deployment and recovery requirements would then apply?
+We welcome contributions from researchers, former developers,
+hardware enthusiasts and Japanese feature-phone preservation
+projects.
 
-These are questions, not claims that a path exists. Track new evidence in the focused reports and checkpoint; retain uncertainty when the available artifacts do not settle an issue.
+Areas of particular interest include:
 
-## Collaboration
+- Offline installation of newly authored DoJa/i-appli applications.
+- Restoration or emulation of i-mode services on original handsets.
+- Panasonic Java application metadata and registration architecture.
+- UniPhier SoC documentation and hardware specifications.
+- Original GPL source releases for Panasonic handsets.
+- Native Linux application development and execution.
+- Physical hardware observations and peripheral documentation.
+- Further development of the QEMU machine model.
+- Preservation of historical i-mode development tools and documentation.
 
-Contributions that improve reproducibility, correct a finding, or add independently authored tests are welcome. Before opening an issue or pull request:
+Researchers working on other Panasonic handsets or related
+UniPhier-based devices are particularly encouraged to get in
+touch. Findings from related models may help resolve outstanding
+questions about the P905i.
 
-- State whether evidence is a direct artifact observation, static interpretation, host-emulation result, or owner-supplied physical observation.
-- Include exact commands, tool versions, input hashes, and outputs needed to reproduce the result. Keep privately acquired firmware and handset captures outside the repository.
-- Label assumptions and unresolved behavior. Do not present synthetic lab behavior as confirmed handset behavior.
-- Preserve security checks and authorization behavior; do not submit bypass instructions, credentials, private user data, or proprietary firmware payloads.
-- Review `CONTRIBUTING.md`, `licensing/EXCLUSIONS.md`, and the publication manifest before proposing files.
+Both successful and unsuccessful experiments are valuable.
+Please distinguish direct observations, emulation results,
+static analysis and unverified hypotheses when submitting
+findings.
 
-The repository remains private until the owner explicitly approves public release. A contribution is not permission to change that visibility.
+Historical documentation, technical references and firsthand
+knowledge from former handset or application developers are
+also welcome.
+
+Please use GitHub Issues for research findings, technical
+questions and proposed areas of collaboration. See
+CONTRIBUTING.md for contribution guidelines.
+
+The long-term goal is not simply to preserve the handset's
+original software, but to better understand the P905i as a
+computing platform and explore how it might remain useful
+beyond the lifetime of its original network services.
 
 ## Licensing and provenance
 
