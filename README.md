@@ -1,7 +1,3 @@
-# Panasonic P905i offline research
-
-Panasonic P905i — Research, Emulation and Preservation
-
 # Panasonic P905i — Research, Emulation and Preservation
 
 *All I wanted was a clock.*
