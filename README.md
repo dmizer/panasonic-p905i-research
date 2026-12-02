@@ -105,6 +105,15 @@ QEMU="$QEMU_BUILD/qemu-system-arm"
 
 `configure-build.sh` uses the ARM system-emulator configuration recorded in that script, enables TCG and FDT, and invokes Ninja. The build directory must be empty. If the host lacks `libfdt-dev`, install that development dependency or supply its headers and library through the compiler's normal include/library flags; the clean validation used an isolated Debian `libfdt-dev` 1.7.2 package because the host package was not installed. Do not leave unrelated `PKG_CONFIG_PATH`, `PKG_CONFIG_LIBDIR`, or `PKG_CONFIG_SYSROOT_DIR` values set when configuring against host libraries.
 
+When libfdt is unpacked under a private prefix instead of installed system-wide, pass its paths to the same documented build script (the validation used this form):
+
+```sh
+FDT_PREFIX=/path/to/unpacked-libfdt
+CFLAGS="-I$FDT_PREFIX/usr/include" \
+LDFLAGS="-L$FDT_PREFIX/usr/lib/x86_64-linux-gnu" \
+  ./qemu/configure-build.sh "$QEMU_SRC" "$QEMU_BUILD"
+```
+
 Do not point the test runners at a stock handset or real flash device. The strict board and most native-board regressions require a user-provided, independently acquired **complete 128 MiB raw NOR image**. The image is not distributed. Either set `P905I_NOR=/path/to/private/dump_nor.bin` or put a private copy at `firmware-analysis/raw/dump_nor.bin` (ignored by Git). The scripts make disposable copies and check the known digest; keep the source image read-only. Some build/test records in the historical reports use the original private workspace paths; the commands below use only files in this repository.
 
 Run the self-contained synthetic-board regressions:
