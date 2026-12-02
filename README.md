@@ -2,31 +2,38 @@
 
 Panasonic P905i — Research, Emulation and Preservation
 
-All I wanted was a clock.
+# Panasonic P905i — Research, Emulation and Preservation
 
-An independent technical research and digital preservation project investigating the Panasonic P905i, a Japanese NTT DoCoMo FOMA handset released in 2007.
+*All I wanted was a clock.*
 
-Following the discontinuation of FOMA and i-mode services, this project explores the possibility of returning the handset to useful service as an independently programmable offline device.
+An independent technical research and digital preservation
+project investigating the Panasonic P905i, a Japanese
+NTT DoCoMo FOMA handset released in 2007.
+
+Following the discontinuation of FOMA and i-mode services,
+this project explores the possibility of returning the
+handset to useful service as an independently programmable
+offline device.
 
 Research areas include:
 
-Panasonic UniPhier hardware architecture.
+- Panasonic UniPhier hardware architecture.
+- Bootloader, firmware and flash organization.
+- Embedded Linux kernel reverse engineering.
+- USB communication and host-side tooling.
+- Native ARMv6 application development.
+- QEMU system emulation.
+- DoJa/i-appli application storage and installation.
 
-Bootloader, firmware and flash organization.
+The original motivation was to repurpose the handset as a
+standalone desk clock. What began as a seemingly modest
+undertaking has since developed into a much broader effort
+to document, understand and preserve the P905i computing
+platform.
 
-Embedded Linux kernel reverse engineering.
-
-USB communication and host-side tooling.
-
-Native ARMv6 application development.
-
-QEMU system emulation.
-
-DoJa/i-appli application storage and installation.
-
-The original motivation was to repurpose the handset as a standalone desk clock. What began as a seemingly modest undertaking has since developed into a much broader effort to document, understand and preserve the P905i computing platform.
-
-Contributions, additional hardware documentation and collaboration with the Japanese feature-phone preservation community are welcome.
+Contributions, additional hardware documentation and
+collaboration with the Japanese feature-phone preservation
+community are welcome.
 
 ## Current status
 
