@@ -33,6 +33,7 @@ community are welcome.
 
 ## Current status
 
+- **Stock P905i backup:** an ordinary, unmodified MoapLTool DTM export has now completed and passed host-side archive validation (1,404 records; 72,666,382 content bytes). It exposed internal RFS trees and the installed Java application store. The handset later displayed an unresolved generic path-write error; restoration remains unverified. See [compatibility findings](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md).
 - **Offline new i-appli installation:** no supported, repeatable fresh-install route has been verified. Stock microSD move/restore was demonstrated for an already-installed application; that does not establish an import route for a new package. The i-mode browser path encountered service/UIM gating. The detailed records retain observations and limits.
 - **Firmware and kernel analysis:** the first-stage and resident IPLs, flash layout, update architecture, candidate Linux 2.4.20 payload, initialized RAM, and 325 exported kernel symbols have been analyzed. The kernel candidate's exact boundary and some mapping details remain provisional.
 - **Native Linux execution:** no deployment route for an independently produced native application has been verified. The stock IPL emulator intentionally stops at the first unsupported MMIO read (`0xd41901e4`) rather than guessing a value.
@@ -95,7 +96,9 @@ The project next mapped the i-appli store and JAM lifecycle from recovered firmw
 
 Owner-provided firmware captures enabled offline IPL, flash, Linux-kernel, update, USB, and native userspace research. A candidate kernel executable span and its runtime references yielded 325 recovered exports, while the exact payload boundary remains unconfirmed. Recovered evidence also informed a QEMU system-mode board model. The strict board remains fail-stop at unsupported hardware; separate synthetic peripherals and a deterministic ARM clock renderer support isolated development without selecting stock boot paths by guessed register values.
 
-The USB work produced a frozen host transport library and a synthetic USB/IP integration through the Linux VHCI/libusb stack. Physical handset observations were limited to documented, non-destructive communication-mode checks. The original flash captures and extracted proprietary binaries remain outside this repository.
+The USB work produced a frozen host transport library and a synthetic USB/IP integration through the Linux VHCI/libusb stack. Physical USB transport observations were limited to documented, non-destructive communication-mode tests. The original flash captures and extracted proprietary binaries remain outside this repository.
+
+A separate stock-firmware backup milestone followed: the upstream tool, unchanged, decoded and validated 1,404 P905i DTM records (72,666,382 bytes) using the CP label `P905i` and its existing regular profile. The exported Java application store matched the reconstructed OneNAND listing by path and size; one ScratchPad differed in content for an unresolved reason. The handset later showed a generic path-write error, whose destination is unknown. This establishes ordinary export capability, not restoration or an offline installation route.
 
 ## Evidence conventions
 
@@ -103,7 +106,9 @@ Reports separate: (1) direct binary or filesystem observations, (2) static rever
 
 ## Contents
 
-- `firmware-analysis/` — IPL, flash, Linux kernel, USB, display/hinge, RTC/timer, native application, JAM and i-appli lifecycle research.
+- `firmware-analysis/` — IPL, flash, Linux kernel, USB, display/hinge, RTC/timer, native application, JAM and i-appli lifecycle research, including the [MoapLTool compatibility report](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md).
+- `P905I_MOAPLTOOL_HOWTO.md` — tested ordinary backup configuration, prerequisites and limits; not a restoration guide.
+- `artifacts/moapltool/` — two sanitized, metadata-stripped handset-screen photographs with translated captions.
 - `firmware-analysis/derived/kernel-candidate/kernel-exports.tsv` — 325 recovered exports; candidate boundaries and mapping caveats are documented alongside it.
 - `firmware-analysis/derived/jam-library-analysis/` — prelinked library address and call-resolution inventories.
 - `baselines/usb-transport-v1/` — frozen transport API, synthetic virtual USB device and regression suite.

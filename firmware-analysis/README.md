@@ -47,3 +47,8 @@ The standard USB investigation established synchronization categories, including
 For the clock, the preserved DoJa reference supports reading the handset clock through Java time APIs. Landscape drawing, hiding soft labels and backlight control have model-aware API leads. Power-saving and inactive standby rules limit backlight control. Standby behavior and the infrared remote-control API need their own model and runtime checks. The staged DoJa JAR/JAM pair verified in this project is the HelloWorld installation probe. A runnable build of the custom clock was not located during this pass. DoJa reference clock notes (referenced artifact excluded from this release) · [HelloWorld probe](../toruca-reference/local-adf-test/README.md#specimen-and-payload)
 
 The next offline comparison can use recovered app samples and the factory registration sets to determine which metadata files JAM reads, which it writes, and what it treats as authoritative. A verified install interface is still needed before any handset experiment.
+
+
+## MoapLTool backup compatibility
+
+The [sanitized compatibility report](MOAPLTOOL_COMPATIBILITY.md) records a completed, host-validated ordinary P905i DTM export using upstream MoapLTool unchanged. It documents the local CP label, profile evidence, record totals, internal RFS and Java-store coverage, OneNAND comparison, the handset's unresolved path-write message, and the boundary between verified export and unverified restore. The practical command and safety scope are in [`../P905I_MOAPLTOOL_HOWTO.md`](../P905I_MOAPLTOOL_HOWTO.md). Raw DTM captures, decoded backup data, private records, and firmware payloads are not included.

@@ -1,0 +1,10 @@
+claim	status	evidence basis	limitation
+USB identity and transport	physically validated	04da:2143 communication mode; interface pair 0/1 completed the ordinary upstream DTM exchange	Other USB personalities are outside this result
+CP model decoder label	verified	libdtm.so fixed P905i input in CP derivation; successful host decoding with --device P905i	This host parameter is distinct from DTM session identity
+DTM archive profile	strong structure plus physical validation	Stock 525-byte metadata record matches existing upstream regular structure; completed export decoded with regular profile	Does not prove regular is exclusive, or that regular/vintage exhaust all variants
+Upstream implementation	verified provenance	MoapLTool commit 2d593a2d85a2edec8e1f9be89576b584a2ebad55; clean checkout; no patches	No source code from MoapLTool is included
+Host export	physically acquired and host-validated	1,404 records; 72,666,382 content bytes; terminator and ordinary close recorded	Handset later displayed a generic path-write error; path/cause unresolved
+Internal storage scope	verified mapping and inventory	Logical trees map to internal RFS areas /dev/stl0/4 and /dev/stl0/3	No microSD volume or raw flash image was exported
+Java store coverage	verified comparison	62 entries match reconstructed OneNAND listing by path/size; 55/56 files byte-identical	One equal-size ScratchPad payload differs; reason unresolved
+Special records	present; payload withheld	EEPROM and NO_CLEAR_BSS records are part of the private DTM evidence	Neither payload nor content-derived identifiers are published
+Restore and deployment	unverified	No DTM restore, registration write, firmware write, or custom deployment was attempted	Export success does not imply restore/install support

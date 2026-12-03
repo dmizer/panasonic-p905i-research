@@ -85,3 +85,8 @@ python3 -B firmware-analysis/build_firmware_database.py firmware-analysis/firmwa
 The [stock VT follow-up](STOCK_VT.md) records Xfbdev graphics ownership and the remaining gap between ordinary handset keys and a visible shell VT. The separate kernel loader question starts at the mapped syscall slot-11 wrapper. No handset operations were performed.
 
 The [IPL boot-stage map](IPL_BOOT_STAGES.md) links the address-keyed `ipl_annotation` table to existing evidence records where applicable. The table retains the owner's resident function labels and tracks corroboration separately.
+
+
+## DTM export: verified host result and coverage boundary
+
+The P905i completed a normal MoapLTool backup using interface 0/1, CP label `P905i`, and the existing regular profile. The physical run used upstream commit `2d593a2d85a2edec8e1f9be89576b584a2ebad55` unchanged. Aggregate result: 1,404 records and 72,666,382 content bytes validated on the host. The export covers internal RFS-backed logical trees and the Java application store, not raw flash or microSD. All 62 Java-store entries match the reconstructed OneNAND listing by path and size; 55/56 file payloads match byte-for-byte, with one ScratchPad difference unresolved. EEPROM and NO_CLEAR_BSS are present in the private evidence but their payloads are withheld. The handset's later path-write error is unresolved. Export is verified; restoration is not. Details: [`MOAPLTOOL_COMPATIBILITY.md`](MOAPLTOOL_COMPATIBILITY.md); compact claim/evidence/boundary index: [`MOAPLTOOL_EVIDENCE_INVENTORY.tsv`](MOAPLTOOL_EVIDENCE_INVENTORY.tsv).

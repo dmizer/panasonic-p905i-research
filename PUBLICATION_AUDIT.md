@@ -1,6 +1,6 @@
 # Publication audit
 
-Audit scope: the complete curated staging tree, not the original research workspace. Final validation date: 2026-12-03. The GitHub repository is private and must remain so until the owner explicitly approves public release.
+Audit scope: the complete curated staging tree, not the original research workspace. Final validation date: 2026-12-04. This update is prepared for the already-public repository; no visibility change was made.
 
 ## Clean QEMU build and regressions
 
@@ -18,7 +18,7 @@ The README build instructions now describe the tested release source, detached-s
 ## Content, privacy, and payload checks
 
 - Scanned staged text for owner-local home paths, card/mount identifiers, handset photo timestamps, and common GitHub/cloud/private-key credential patterns; no matches were found.
-- Scanned the complete staged tree for firmware/executable payload extensions, SDK/application archives, personal photographs, and USB packet captures; none were present. PNG/PPM clock and synthetic-framebuffer demonstrations are intentional.
+- Scanned the complete staged tree for firmware/executable payload extensions, SDK/application archives, personal photographs, raw USB/DTM captures, and decoded backup payloads. No protected payloads are present. Two owner-authorized screen evidence copies are included as JPEGs; they were visually reviewed, orientation-normalized, re-encoded without EXIF, and contain no personal backup contents. PNG/PPM clock and synthetic-framebuffer demonstrations remain intentional.
 - Inspected the staged SQLite database read-only. It contains research metadata and small standard USB descriptor records only; it contains no firmware/image blobs.
 - Checked local Markdown links outside exact baseline snapshots; none are broken.
 - Reverified release-specific frozen USB baseline manifests and nested transport-v1 manifests; all entries match. Root `SHA256SUMS` and `licensing/PUBLICATION_MANIFEST.csv` are regenerated after final documentation changes.
@@ -28,4 +28,23 @@ The README build instructions now describe the tested release source, detached-s
 
 This is a publication-content audit, not a legal opinion or a guarantee of third-party rights. Component-level extracted-binary licensing remains unresolved; those payloads are withheld. The clean build validates this overlay against QEMU 10.0.13 on the current Debian host, not every platform. Full stock boot remains fail-stop at unsupported MMIO `0xd41901e4`. Synthetic device tests do not establish matching physical hardware behavior. No live handset test or privileged VHCI setup was repeated in this final validation.
 
-The repository is private. Do not change visibility until the owner explicitly approves public release.
+The repository was already public during this update; publication only adds the audited research update. No visibility setting was changed.
+
+
+## MoapLTool compatibility publication update (2026-12-04)
+
+- Added a consolidated compatibility report, operator how-to, and two owner-authorized sanitized screen evidence JPEGs. Original photographs, raw DTM captures, decoded backup records, EEPROM/NO_CLEAR_BSS payloads, application package payloads, and proprietary firmware remain excluded.
+- Added only aggregate backup counts and comparison results to documentation and the staged research database. No private source paths, serials, content hashes, or personal record contents were added.
+- Upstream MoapLTool is linked and credited at the tested commit; its implementation was unchanged. No MoapLTool source or GPL-3.0 code was copied into this repository.
+- The test and audit record below distinguishes the successful host-side export from the handset's later unresolved path-write message. Restore is expressly unverified.
+
+## Final MoapLTool update validation (2026-12-04)
+
+- Frozen USB transport host regression: **17/17 passed**. These are synthetic/offline tests; no physical USB node was accessed.
+- Staged research SQLite: `PRAGMA integrity_check` returned `ok`; the five new DTM findings are aggregate-only and contain no payloads, owner-local paths, or content hashes.
+- New JPEGs: visually reviewed source screens; publication copies are orientation-normalized, re-encoded, have zero EXIF entries and no EXIF APP1 marker. The source originals were not modified.
+- Privacy scan: no owner-local filesystem paths, card/mount identifiers, original photo filenames, IMEI/IMSI/ICCID values, or common credential/private-key patterns occur in the new content. Standard firmware path strings such as `/home/moapl` are intentional handset filesystem documentation, not owner paths.
+- Payload scan: no raw DTM capture, decoded backup, EEPROM/NO_CLEAR_BSS bytes, ADF/JAR/ScratchPad/SDF payload, firmware image, or proprietary executable was staged.
+- Local Markdown target check: all internal file targets resolve after correcting one relative photo-report link. External links point to the upstream project and tested commit.
+- Existing frozen USB manifests are preserved. Root publication manifest and checksum files are regenerated from the final staged tree after these changes.
+- QEMU source/build/board regressions were not rerun: this update changes only research prose, sanitized screen images, and aggregate database rows. The clean upstream build and board regressions documented above remain the prior baseline; no new QEMU behavior is claimed. No handset operation, backup, restore, or firmware action occurred during this publication update.
