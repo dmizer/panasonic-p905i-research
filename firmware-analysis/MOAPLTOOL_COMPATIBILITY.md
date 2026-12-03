@@ -61,3 +61,38 @@ A compact claim/status/evidence/limitation table is maintained in [`MOAPLTOOL_EV
 - [`P905I_MOAPLTOOL_HOWTO.md`](../P905I_MOAPLTOOL_HOWTO.md) — reproducible tested configuration and limits.
 - [`firmware-analysis/FIRMWARE_DATABASE.md`](FIRMWARE_DATABASE.md) — sanitized aggregate findings indexed in the research database.
 - [Upstream MoapLTool project](https://github.com/saga0324/MoapLTool) and [tested commit](https://github.com/saga0324/MoapLTool/commit/2d593a2d85a2edec8e1f9be89576b584a2ebad55).
+
+
+## Readiness history: five NOT READY replies, then a completed export
+
+This sequence is included so another P905i owner does not mistake a decoded `NOT READY` status for proof of general MoapLTool incompatibility. It does not establish why the handset returned status 0.
+
+### Preserved physical observations
+
+All five separate `ready` invocations used the same upstream revision, P905i USB communication personality (`04da:2143`), interface pair 0/1, and ordinary ready-query flow. The query itself completed normally each time: session begin was acknowledged, the host sent DTM choice 2, and the handset returned choice 3/status 0. The pinned Panasonic CLI defines its Boolean `ready` as true only for status 1, so it printed `Migration status: not ready` / `ready = False`. The Panasonic decoder accepted the response. No timeout, malformed response, transport failure, or authorization-denial response was recorded. The exact handset-side meaning of status 0 remains unknown.
+
+| Query response time (JST, 2026-12-03) | Condition recorded for that attempt | Result |
+|---|---|---|
+| 19:21:47 | Initial query. The system clock was unset; IC Card Lock was enabled. The UIM was present before the later deliberate removal test. | choice 3 / status 0; NOT READY |
+| 22:11:28 | Repeated after the owner restarted the handset. Clock was still awaiting correction; IC Card Lock remained enabled. | choice 3 / status 0; NOT READY |
+| 22:38:33 | Owner corrected the handset clock to within several seconds. UIM present; IC Card Lock enabled. | choice 3 / status 0; NOT READY |
+| 22:46:07 | UIM physically removed; other stated parameters retained, including corrected clock and locked IC Card Lock. | choice 3 / status 0; NOT READY |
+| 22:55:32 | Owner manually unlocked IC Card Lock using handset controls. UIM presence is not explicit in the preserved test record. | choice 3 / status 0; NOT READY |
+
+Each command was a single query, not an automatic retry loop. The raw event records show the readiness response within milliseconds of the choice-2 request. Each session then sent DTM close and received choice 23/status 16; OMF deactivation and close-link acknowledgements succeeded, interfaces were released, and cleanup reported no errors. Restarting the phone, correcting its clock, removing the UIM, and unlocking IC Card Lock therefore did not change the observed ready status in these tests. These observations do not prove those conditions are irrelevant in every operating context.
+
+### What led to the completed backup
+
+At 23:18:30 JST the owner authorized the standard upstream `backup` operation with the same validated USB/model/profile parameters. That backup code path does not call the separate `ready` command or reject a status-0 ready result. It performed its normal session initialization and preparation; the handset returned choice 13/status 1 for the preparation response, followed by an accepted export-start response. The handset then supplied the export records through the terminal record. The host reported a saved, complete backup of 1,404 records and 72,666,382 content bytes, and offline validation succeeded.
+
+Thus the confirmed sequence is: five separate advisory ready queries returned NOT READY; later, the owner ran the ordinary backup command directly; the device accepted that operation's own preparation/export exchanges; the host completed and validated the export. There was no status override, response patch, authorization bypass, or source modification. The exact handset condition that made the backup proceed is not established. The backup happened after the owner corrected the clock and unlocked IC Card Lock, and after a hands-free accessory icon had been observed, but no controlled comparison isolates any of those as causal. The UIM state at backup time is not sufficiently documented to claim a requirement.
+
+This is one successful physical backup, not a repeated success series. The tested command/configuration is documented and can be reproduced as a procedure, but success under other handset states, units, or media configurations is not guaranteed. Owners should respect handset responses and use ordinary supported controls; do not force readiness or retry state-changing operations. A NOT READY result by itself did not predict incompatibility in this one P905i case.
+
+### Separate handset-side path-write message
+
+After progress, the handset displayed `処理に失敗しました / 指定されたパスへの書込みに失敗しました` (“The operation failed / Failed to write to the specified path”) and rebooted. This was a later handset UI observation, separate from the earlier readiness-query results. The exact destination and relationship to the completed host capture remain unknown. The host had received and validated a complete export. Neither fact explains the other.
+
+### Diagnostic feedback for MoapLTool
+
+At the tested commit, the Panasonic CLI presents a single `ready` Boolean based on `status_code == 1`; the codec accepts numeric status 0 but supplies no Panasonic-specific semantic label. That behavior is consistent with the implementation, not evidence of a confirmed defect. A helpful improvement would be to display the decoded choice and raw numeric status alongside the Boolean, say explicitly when a response was valid but its Panasonic-specific meaning is unmapped, and distinguish that case from session, timeout, framing, and authorization errors. A verbose mode could also show session/close cleanup success. It should not guess a reason for status 0, reinterpret it as authorization denial, or automatically retry. The ordinary backup path's preparation/export results should remain separately visible from the optional ready diagnostic.

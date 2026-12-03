@@ -48,3 +48,11 @@ The repository was already public during this update; publication only adds the 
 - Local Markdown target check: all internal file targets resolve after correcting one relative photo-report link. External links point to the upstream project and tested commit.
 - Existing frozen USB manifests are preserved. Root publication manifest and checksum files are regenerated from the final staged tree after these changes.
 - QEMU source/build/board regressions were not rerun: this update changes only research prose, sanitized screen images, and aggregate database rows. The clean upstream build and board regressions documented above remain the prior baseline; no new QEMU behavior is claimed. No handset operation, backup, restore, or firmware action occurred during this publication update.
+
+
+## Supplementary readiness-history update (2026-12-04)
+
+- Reviewed the five preserved Phase 10/22/23/24/25 ready-session logs. Published only response choices/status codes, JST response times, owner-reported test conditions, and cleanup outcomes; raw endpoint captures and service logs remain private. The report explicitly marks the final UIM state as unknown and does not assign a cause to status 0.
+- Added a local, unsubmitted upstream feedback draft outside the publication tree. It contains no identifiers or raw captures and is not committed.
+- Refreshed publication inventory and hashes after the text/database changes. The readiness update adds no software or firmware payload.
+- Privacy, payload-extension, EXIF, database-integrity, licensing-classification, and internal-link checks were repeated for the final tree. QEMU and USB regression suites were not repeated for this supplementary prose/database-only change; the previous 17/17 USB result remains the most recent transport test. No handset operation was performed.
