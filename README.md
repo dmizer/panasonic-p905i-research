@@ -122,6 +122,22 @@ No personal backup contents, raw USB captures,
 application payloads, or private handset data are
 distributed through this repository.
 
+### Handset readiness and compatibility caveats
+
+Successful P905i backup compatibility was established
+only after investigating difficulties involving handset
+readiness and session initialization.
+
+Earlier unsuccessful attempts did not establish that
+the handset was incompatible with MoapLTool.
+
+The detailed compatibility documentation preserves
+these observations, unsuccessful attempts, and the
+eventually successful procedure.
+
+The exact causes of all readiness-state variations
+have not yet been established.
+
 ## Current status
 
 - **Stock-firmware backup:** Physically validated
