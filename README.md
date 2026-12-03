@@ -31,9 +31,115 @@ Contributions, additional hardware documentation and
 collaboration with the Japanese feature-phone preservation
 community are welcome.
 
+## Latest breakthrough — December 3, 2026
+
+### Verified MoapLTool backup compatibility
+
+The Panasonic P905i has been successfully backed up
+using unmodified upstream MoapLTool.
+
+Analysis of the recovered stock firmware resolved two
+previously outstanding compatibility questions:
+
+- The correct CP model label is `P905i`, confirmed
+  through static analysis of `libdtm.so`.
+- The existing regular DTM archive profile is compatible
+  with the handset's export format.
+
+Both findings were subsequently validated through a
+successful physical handset backup.
+
+No modifications to MoapLTool or the handset firmware
+were required.
+
+### Backup results
+
+| Measurement | Result |
+|---|---|
+| Total exported records | 1,404 |
+| Recovered content | 72,666,382 bytes (69.3 MiB) |
+| Filesystem records | 1,402 |
+| Directories | 103 |
+| Regular files | 769 |
+| Symbolic links | 530 |
+| Additional records | EEPROM and NO_CLEAR_BSS |
+| Host backup validation | Passed |
+| MoapLTool modifications | None |
+
+The export includes internal user storage and the
+existing Java application store, including ADF/JAR
+pairs, ScratchPads, SDF files, and shared JAM
+application-management records.
+
+Comparison against previously reconstructed OneNAND
+filesystem data produced the following results:
+
+- All 62 Java-store entries matched by path and size.
+- 55 of 56 file payloads were byte-identical.
+- One ScratchPad differed for an unresolved reason.
+
+These results provide independent physical validation
+of the earlier XSR2 filesystem reconstruction.
+
+The export also includes records from a second internal
+RFS volume not represented in the previous XSR2 0b
+filesystem listing.
+
+### Significance
+
+This establishes a practical logical backup capability
+for the P905i without requiring raw flash extraction.
+
+It also demonstrates that the stock DTM export
+mechanism includes existing i-appli registration and
+management data, providing a new source of evidence
+for ongoing application-lifecycle research.
+
+Credit goes to the MoapLTool developers for providing
+the underlying software that made this possible.
+Our contribution is the investigation and physical
+validation of P905i compatibility.
+
+### Known limitations
+
+Although the host backup completed and validated,
+the handset displayed a path-write error after showing
+backup progress and subsequently rebooted. The host-side
+archive was saved successfully. The handset-side path
+associated with the error remains unidentified.
+
+The following remain unresolved:
+
+- The cause of the handset-side path-write error.
+- Ordinary DTM restoration compatibility.
+- Offline installation of newly authored i-appli.
+- Native application deployment.
+- Custom firmware deployment.
+
+No personal backup contents, raw USB captures,
+application payloads, or private handset data are
+distributed through this repository.
+
+### Handset readiness and compatibility caveats
+
+Successful P905i backup compatibility was established
+only after investigating difficulties involving handset
+readiness and session initialization.
+
+Earlier unsuccessful attempts did not establish that
+the handset was incompatible with MoapLTool.
+
+Five preserved readiness queries returned the same
+valid DTM choice 3/status 0 response; changing restart,
+clock, UIM, and IC Card Lock conditions did not change
+that result. The ordinary backup later succeeded through
+a separate operation-preparation flow. The status meaning
+and any causal handset condition remain unknown. See the
+[readiness chronology](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md#readiness-history-five-not-ready-replies-then-a-completed-export).
+
 ## Current status
 
-- **Stock P905i backup:** an ordinary, unmodified MoapLTool DTM export has now completed and passed host-side archive validation (1,404 records; 72,666,382 content bytes). It exposed internal RFS trees and the installed Java application store. The handset later displayed an unresolved generic path-write error; restoration remains unverified. See [compatibility findings](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md). Five earlier ready queries returned decoded choice 3/status 0 (“not ready”) despite changes to clock, UIM, and IC Card Lock conditions; a later ordinary backup was accepted and validated. The reason for the different outcomes is unknown.
+- **Stock-firmware backup:** Physically validated compatibility with unmodified MoapLTool. The export recovered 1,404 records (72,666,382 content bytes, about 69.3 MiB), including internal RFS and existing Java application-management data. Host-side decoding and validation succeeded. The handset later displayed an unresolved path-write error; restoration remains unverified. See [compatibility findings](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md). Five earlier ready queries all returned valid choice 3/status 0 despite restart, clock correction, UIM removal, and IC Card Lock changes; the later backup was accepted through its separate preparation flow. The status-0 cause is unknown.
 - **Offline new i-appli installation:** no supported, repeatable fresh-install route has been verified. Stock microSD move/restore was demonstrated for an already-installed application; that does not establish an import route for a new package. The i-mode browser path encountered service/UIM gating. The detailed records retain observations and limits.
 - **Firmware and kernel analysis:** the first-stage and resident IPLs, flash layout, update architecture, candidate Linux 2.4.20 payload, initialized RAM, and 325 exported kernel symbols have been analyzed. The kernel candidate's exact boundary and some mapping details remain provisional.
 - **Native Linux execution:** no deployment route for an independently produced native application has been verified. The stock IPL emulator intentionally stops at the first unsupported MMIO read (`0xd41901e4`) rather than guessing a value.
