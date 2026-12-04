@@ -56,3 +56,10 @@ The repository was already public during this update; publication only adds the 
 - Added a local, unsubmitted upstream feedback draft outside the publication tree. It contains no identifiers or raw captures and is not committed.
 - Refreshed publication inventory and hashes after the text/database changes. The readiness update adds no software or firmware payload.
 - Privacy, payload-extension, EXIF, database-integrity, licensing-classification, and internal-link checks were repeated for the final tree. QEMU and USB regression suites were not repeated for this supplementary prose/database-only change; the previous 17/17 USB result remains the most recent transport test. No handset operation was performed.
+
+## Readiness/backup operation distinction (2026-12-04)
+
+- Inspected pinned upstream source at commit `2d593a2d85a2edec8e1f9be89576b584a2ebad55`: standalone ready sends choice 2, waits for choice 3, and maps its status to a host Boolean. Backup uses separate operation-0 preparation (choice 12/13), followed by identity/export operations; it neither invokes nor gates on standalone ready.
+- Updated the public report and local issue draft to foreground this distinction. The handset's internal predicates and the reason for the different responses remain unknown; clock/UIM/lock/accessory observations are explicitly secondary.
+- No source change to MoapLTool, physical query, backup, or handset operation occurred. This is a documentation/database update; no QEMU or USB regressions were rerun. The existing handset path-write message remains a separate unresolved observation.
+- Validation: root `SHA256SUMS` passed; all 195 publication-manifest entries matched file size and SHA-256; SQLite integrity check returned `ok`; 457 internal Markdown path links had zero missing targets; privacy scans found no owner-local paths or personal identifiers in updated docs; no firmware, executable, DTM capture, app-package, or personal-data payload was introduced; `git diff --check` passed. License classifications are unchanged and were regenerated for the changed files.

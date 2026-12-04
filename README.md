@@ -127,19 +127,21 @@ only after investigating difficulties involving handset
 readiness and session initialization.
 
 Earlier unsuccessful attempts did not establish that
-the handset was incompatible with MoapLTool.
-
-Five preserved readiness queries returned the same
-valid DTM choice 3/status 0 response; changing restart,
-clock, UIM, and IC Card Lock conditions did not change
-that result. The ordinary backup later succeeded through
-a separate operation-preparation flow. The status meaning
-and any causal handset condition remain unknown. See the
-[readiness chronology](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md#readiness-history-five-not-ready-replies-then-a-completed-export).
+the handset was incompatible with MoapLTool. Five
+standalone `ready` queries returned choice 3/status 0.
+Source inspection shows backup instead uses a distinct
+choice 12/13 preparation operation; it does not call or
+gate on standalone `ready`. The handset accepted that
+preparation and the backup completed. The host is not
+interpreting one response two ways, and the reason for
+the different operation-specific results is unknown.
+Clock, UIM, lock, and accessory observations are
+secondary, not established causes. See the
+[readiness and preparation analysis](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md#standalone-readiness-query-versus-backup-preparation).
 
 ## Current status
 
-- **Stock-firmware backup:** Physically validated compatibility with unmodified MoapLTool. The export recovered 1,404 records (72,666,382 content bytes, about 69.3 MiB), including internal RFS and existing Java application-management data. Host-side decoding and validation succeeded. The handset later displayed an unresolved path-write error; restoration remains unverified. See [compatibility findings](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md). Five earlier ready queries all returned valid choice 3/status 0 despite restart, clock correction, UIM removal, and IC Card Lock changes; the later backup was accepted through its separate preparation flow. The status-0 cause is unknown.
+- **Stock-firmware backup:** Physically validated compatibility with unmodified MoapLTool. The export recovered 1,404 records (72,666,382 content bytes, about 69.3 MiB), including internal RFS and existing Java application-management data. Host-side decoding and validation succeeded. Five standalone `ready` requests returned choice 3/status 0; backup uses a distinct choice 12/13 preparation and does not call or gate on `ready`. The handset accepted preparation and the export completed. Why those operation-specific results differed is unknown; observed clock/UIM/lock/accessory states are not established causes. The handset later displayed an unresolved path-write error; restoration remains unverified. See [compatibility findings](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md).
 - **Offline new i-appli installation:** no supported, repeatable fresh-install route has been verified. Stock microSD move/restore was demonstrated for an already-installed application; that does not establish an import route for a new package. The i-mode browser path encountered service/UIM gating. The detailed records retain observations and limits.
 - **Firmware and kernel analysis:** the first-stage and resident IPLs, flash layout, update architecture, candidate Linux 2.4.20 payload, initialized RAM, and 325 exported kernel symbols have been analyzed. The kernel candidate's exact boundary and some mapping details remain provisional.
 - **Native Linux execution:** no deployment route for an independently produced native application has been verified. The stock IPL emulator intentionally stops at the first unsupported MMIO read (`0xd41901e4`) rather than guessing a value.

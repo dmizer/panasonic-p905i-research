@@ -1,7 +1,7 @@
 path,bytes,sha256,license_or_notice,category,inclusion_note
 .gitignore,640,085429f898763cf0019b1a3f6502729690ce6eccb48bb6f34a7d1a5dfd30c2e3,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 BROWSER_INSTALL_HANDOFF.md,14615,6b2a691bf75d0adba69ce377668f848ddc5371bec3c5719afe0107d6c1d7ec09,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-CHECKPOINT.md,92489,b628d876b95416b6256ecfb62fbe0317cbc1f19b544325502ce158575c98905b,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+CHECKPOINT.md,92653,f4734a071d18c3a31f6d52f2ad0f780b0f84a6b1af26daec88b1309a806a31f1,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 CONTRIBUTING.md,2751,39f5b888e51dfc5c3786d8fe5a92d08ac47fbc80b19108270532441caad3eddb,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 DATALINK_INSTALLER_ACQUISITION.md,3688,93df09c63381b9ff92814594df6fa82540f008b420cdcf2946c21ccb7f1e90f4,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 DATALINK_PROFILE_TRACE.md,17631,5fea0be9932f055ccd0dc7cbaa6fe315cf7f12f12e0950735bcac361abe8a0c0,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
@@ -14,9 +14,9 @@ LICENSES/SCOPING.md,740,ffa481640fd1b52e7accd70caa32449bebfe7c3b8a3233a11f29c1a0
 OBEX_CAPABILITY_RESULT.md,2008,37d3f863672df6f5fdc60c99dbd21fc3c8e1e0655c5e3d40facc24a0dec08fa8,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 OBEX_CONNECT_RESULT.md,2670,265ab1302c9e190a5433eaed3e58aa625c30176f03facea3d82a076fd76a5d42,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 OBEX_DATALINK_RESEARCH.md,5743,1d53f19022e7aaadb8aa36eb381f2f47335b360cea16daebea3207e0bf3fb5ab,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-P905I_MOAPLTOOL_HOWTO.md,10692,672c08db7adba31e760ae3237cfc29a55e3824da59c0ad51c7e3321636306809,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-PUBLICATION_AUDIT.md,8453,c098db1a692d2057cdf7c06aa5df9e364ff82988de37786702a076d60e82979e,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-README.md,21749,c7a351a542bb2fa6c35138226fed5e4bbd2256f7288846cf588e0b68c5c61b64,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+P905I_MOAPLTOOL_HOWTO.md,12485,f601293c69d1ec451f22d182d3cda595bebd9bc5c8347180cbfee44573f020d4,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+PUBLICATION_AUDIT.md,9820,412c37cd6616a3b93ed8fa0c483ff7e96e2db57756256938c82b2dd25d0e0b8b,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+README.md,21990,0cbd5db8e3f5b6c81252c003f6bfc57bfd823a400090e3dcb1fc42faf55e6b3d,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 SD_CARD_RESTORE_SUMMARY.md,564,57fc10b8ad4859bb50d6d9a3e0e29f14c2b66de1d667f1b0b770f0abd31947bc,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 SD_RESTORE_RESEARCH.md,14059,f0a57d8c033b583a91a0c4f6761416987980d799a3f77be692c5f3a788b6c443,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 SIDELOADING_RESEARCH.md,15042,381ae44a505fdc340178ad0c5025496616c90352503cf18ac1047fe06cadff6a,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
@@ -40,8 +40,8 @@ baselines/p905i-usb-system-v1/bridge/p905i_vhci_check.sh,4811,ed355fb4252af2288e
 baselines/p905i-usb-system-v1/bridge/p905i_vhci_probe.py,4398,740173d7d12710813e3fc3cbc03e2b7f40e425eb023037f0bbf4e5400da4b629,MIT,Authored software/test,Standalone authored source or regression fixture.
 baselines/p905i-usb-system-v1/config/build.sh,1089,ea32b009df9ec0029b99143c9a0096ecc2222b3af4b8e64933f00dbd6b97d353,MIT,Authored software/test,Standalone authored source or regression fixture.
 baselines/p905i-usb-system-v1/config/cmd_line.txt,277,16f48102d9bbf76d34e921039e77db40c5e8a4a80f508746a1f0550d9cd646f4,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-baselines/p905i-usb-system-v1/guest/usb_mmio_guest.S,675,dda200dabceab59d99a15c36ed556492c42c590fb3de630250a6f05b1a7e9d7b,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-baselines/p905i-usb-system-v1/guest/usbip_guest.S,825,052afa9fef6dbb3a8d9026c2c12c18158a1bfb4d79b6e693fe8349be8b6ace37,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+baselines/p905i-usb-system-v1/guest/usb_mmio_guest.S,675,dda200dabceab59d99a15c36ed556492c42c590fb3de630250a6f05b1a7e9d7b,MIT,Authored software/test,Standalone authored source or regression fixture.
+baselines/p905i-usb-system-v1/guest/usbip_guest.S,825,052afa9fef6dbb3a8d9026c2c12c18158a1bfb4d79b6e693fe8349be8b6ace37,MIT,Authored software/test,Standalone authored source or regression fixture.
 baselines/p905i-usb-system-v1/reference/descriptors.json,18759,9ebffbd1d188c2ce18a66b5bb93f40a1c32b76f94ad9fc3500e75f866f6afcf6,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 baselines/p905i-usb-system-v1/reference/ekibox-vhci-system-mode-results.md,1632,37c6d3bada47a8c7cd993104deb9f0d0b4fae416cb00cd678cebd71eab6ea9e3,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 baselines/p905i-usb-system-v1/reference/usb-transport-v1/SHA256SUMS,861,710d589dc46e50f99f04dd3980aad6fcfd4190b2423cdc4f38d9b767e8dfce4a,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
@@ -67,12 +67,12 @@ baselines/usb-transport-v1/tests/test_usb_descriptor_probe.py,4656,bc433c9b117ba
 baselines/usb-transport-v1/tests/test_usb_transport.py,9289,52837e41639cdb173dc3032518ce3612f7bda95f952abee2f2a52e255a58c6f3,MIT,Authored software/test,Standalone authored source or regression fixture.
 baselines/usb-transport-v1/tests/virtual_usb.py,7855,6634bc40376fd7bb4b732d9a074516ffccad86fdf5fb2d98a86cb5f8bc977388,MIT,Authored software/test,Standalone authored source or regression fixture.
 baselines/usb-transport-v1/usb_transport.py,17989,cf2803167243b5f635d5c03ce58517cbc020b4ec374153e78065aa895ad05056,MIT,Authored software/test,Standalone authored source or regression fixture.
-firmware-analysis/CHECKPOINT.md,3717,b765661a79bbeda96b9098d21a4a297a4f0b430cc0064fb7136e83bfaaf15721,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+firmware-analysis/CHECKPOINT.md,3711,6e9669ab2d8e89aa2a06d1d05550d6fed2aebec0464e1c0c8ed4cff8f9065e9b,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/CUSTOM_FIRMWARE_FEASIBILITY.md,14420,bd15c24af6f3c31c9e8aba557f13132fab0e9d7f1fef2aa39340b4e4dbfae1da,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/DEBUG_USB_RESEARCH.md,10781,29e8e5ad76dccde83d9ab5c672e09cd92f42a279c3df4bba2afe1dd829bb0373,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/DISPATCH_AND_TRANSPORT.md,12463,f8e2e8b67c739e13630c26b954602aaa11596e3575ca919ce333787c32c0d5b5,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/FACTORY_PROVISIONING.md,7292,78c95014c2f31fb17eb5c85cfd9364080bd01c1cc8f7eb8fc2be048d0de4b218,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-firmware-analysis/FIRMWARE_DATABASE.md,14278,267d7d69fe78a8ee1d37ec9600b3fcc44b25e66000a27a23ac0e7027e2a2b6e3,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+firmware-analysis/FIRMWARE_DATABASE.md,14407,97e3a60f25841351550ef7bc0ff52d2beb0509a4f0807f58f7554f1a927f5573,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/FLASH_PROGRAMMING_RECOVERY.md,8162,5ccd776c45be93e4516113ec8d7361867db3b10fbc8602af9c39aa7b13e11043,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/FLASH_UTILITY.md,10928,1ef3f9552b920f1327fd6d652a73a374efde475529f1be26d958156ca34b9cd2,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/FOMA_EXTERNAL_CONNECTOR.md,13506,d9ec3666be489f0478b0f8e5ce0df35203e46260319bf6bd3a69e10d4282ef6a,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
@@ -96,8 +96,8 @@ firmware-analysis/JAM_REGISTRATION_TRACE.md,17514,e944aa274e2aaaacd7d8b814fa0606
 firmware-analysis/KERNEL_MEMORY_LAYOUT.md,7773,1f22af5f779d92facb95b3bcbfb4371bb02c5b3f88bda117e81e31eb38cc1a78,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/MAIN_CRAMFS_DEPLOYMENT.md,11560,438d5385a68a3c5e55af75af93255e842d50e7ebb3dc05c6b2c4fa846fef19a3,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/MAW_NATIVE_APPS.md,18570,b1058b832e214fd0df9fe8bc7c1298841d14757f8e1598c89cd9db85d0c91ffb,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-firmware-analysis/MOAPLTOOL_COMPATIBILITY.md,13089,f110cf74a71a62093df4c4031353b5f24dd70e66fcce38f3cc49f0a3d423adfc,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-firmware-analysis/MOAPLTOOL_EVIDENCE_INVENTORY.tsv,2217,79cf2496928605480f2a32f49754963a396fc3f83dd54f81445690b460b822a6,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+firmware-analysis/MOAPLTOOL_COMPATIBILITY.md,14434,b3e060e8a81a9b08e864b9abb4a7a0e4fecd992b494a667cc34e782a2c48dc07,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+firmware-analysis/MOAPLTOOL_EVIDENCE_INVENTORY.tsv,2359,eb760f0d1db0625ce4ae69825816a16d9754eba5c6b6a02e230f45235f70487b,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/NATIVE_DEPLOYMENT.md,10219,ca4497de6b9c190ae406a9a81c8b5f4a0061923791cf2aaf53601e1c37433b27,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/NATIVE_LINUX_CLOCK.md,13542,f102d7fe429ee5e5dcec1c1dee5911f082477678d16e360cc7bce0b3799fb561,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/NOR_GEOMETRY.md,15370,de16a13bbff81fb766b3cac39c1a6f3ce408588bcf43aeb5ddacb95aba623c48,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
@@ -129,7 +129,7 @@ firmware-analysis/derived/main-cramfs-prototype-001/README.md,1987,6520d28a95fa7
 firmware-analysis/derived/stock-usb/descriptors.json,18759,9ebffbd1d188c2ce18a66b5bb93f40a1c32b76f94ad9fc3500e75f866f6afcf6,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/extract_kernel_exports.py,4781,a0fe170ab78379ede6eba1e5fc347da88de6c455e071b4dca009dc16394d8ef6,MIT,Authored software/test,Standalone authored source or regression fixture.
 firmware-analysis/extract_nor_elf.py,2413,7e9dcc02cf0a3977330e06c76d017523a66f951b823985ee70fcddcf6b99342e,MIT,Authored software/test,Standalone authored source or regression fixture.
-firmware-analysis/firmware.sqlite,602112,ad5a7f8356ed3156a47bae08a12b0fde00e342f5ca7f6ef5cdcef23bc3e7bb38,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+firmware-analysis/firmware.sqlite,602112,ccf4b102d8af97350a5e28a8192289125f93026aa6c6f4b7cfac6e99e232323d,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/firmware_database.sql,111994,8ab3d138181e88bbf389f33de390a07c35021e2033753b3b7ef5be17b5d8a771,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 firmware-analysis/flash_preflight.py,12403,f7a1f82937fc04ef90b643fff9ae6c814ca634a6cc3b893612cfbf23c9c721d1,MIT,Authored software/test,Standalone authored source or regression fixture.
 firmware-analysis/inventory_flash.py,5885,e4d1d816b9cc0380dc56ad16dc7b59cbf0b96c986d5e6b7a02204f29615a75d3,MIT,Authored software/test,Standalone authored source or regression fixture.
@@ -159,20 +159,20 @@ qemu/hw/arm/p905i-usb.c,7759,36377f10d08dc3d4b676000ada0154e9954bdc4c097631879c7
 qemu/hw/arm/p905i.c,5374,a12d5c668bc717f1c628cc450fc2c0b46d7da074fd696be7f472b00b565f501b,GPL-2.0-only,QEMU source overlay,Authored board/device additions; source notices retained.
 qemu/p905i_qemu.py,12391,68972260f789a04b7c6b039e1b246ffc302b5dad46307de706f2b51274ac8f35,MIT,Authored software/test,Standalone authored source or regression fixture.
 qemu/tests/clock_framebuffer_guest.c,825,4c39e0348a440cd0741680d97aa78a776c0ca88225eb13a161ada2e95a77747d,MIT,Authored software/test,Standalone authored source or regression fixture.
-qemu/tests/clock_guest_start.S,142,b29ecb989d5b6c65ea50b986f42ef107a193f3cfc77d023baa602414a8d6a230,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+qemu/tests/clock_guest_start.S,142,b29ecb989d5b6c65ea50b986f42ef107a193f3cfc77d023baa602414a8d6a230,MIT,Authored software/test,Standalone authored source or regression fixture.
 qemu/tests/clock_renderer.c,5421,f3c54b77741393ed2a8a077dfef04d8193d0877532adae37fa56338076414a30,MIT,Authored software/test,Standalone authored source or regression fixture.
 qemu/tests/clock_renderer.h,536,da787a1c397369298e9a7ca847b5908049e1a1c8ab1f0b62f7bacb50f0532a18,MIT,Authored software/test,Standalone authored source or regression fixture.
-qemu/tests/framebuffer_guest.S,779,1f91f3adf48b09b1d199adb0885c5e18b93ae73c2c6607dee390acf2e4fe43e7,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-qemu/tests/gpio_mmio_guest.S,811,72289f68148009ca54885940193deacaafb35f0dab163369be00e506be7005b0,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+qemu/tests/framebuffer_guest.S,779,1f91f3adf48b09b1d199adb0885c5e18b93ae73c2c6607dee390acf2e4fe43e7,MIT,Authored software/test,Standalone authored source or regression fixture.
+qemu/tests/gpio_mmio_guest.S,811,72289f68148009ca54885940193deacaafb35f0dab163369be00e506be7005b0,MIT,Authored software/test,Standalone authored source or regression fixture.
 qemu/tests/test_clock_render.py,4998,9a6ca50d35142086d806b9829a4f5e2b30955fc2ab869f8e6e12d7c584d18011,MIT,Authored software/test,Standalone authored source or regression fixture.
 qemu/tests/test_framebuffer_lab.py,4051,dadde0d72cdf531e3f3627df6b62dfe2f8eff95e6fa38a84b7d4f60e2f9d6fb9,MIT,Authored software/test,Standalone authored source or regression fixture.
 qemu/tests/test_gpio_lab.py,6191,97e9f89ee69be245f6a77fca67e7c52481f6cb9380a485e5eebf09d4642c7f97,MIT,Authored software/test,Standalone authored source or regression fixture.
 qemu/tests/test_native.py,5547,b2099a59aceac1cc0b66166c2a5fd5d831ed20d2e88ffd1a3c5acd6011f6a93a,MIT,Authored software/test,Standalone authored source or regression fixture.
 qemu/tests/test_uart_system.py,2156,aa944b333fc470e9c56689ddb40a6fb6e4a6e81a44563bda595278439c51e718,MIT,Authored software/test,Standalone authored source or regression fixture.
 qemu/tests/test_usb_system.py,3569,bb8b23db2e2f02e73d8a754aa1654a5646b6158d8e53d863f7caa970463868c7,MIT,Authored software/test,Standalone authored source or regression fixture.
-qemu/tests/uart_mmio_guest.S,284,d767f4c29f7e2680357b126a98ed450ce59a752bbd25b4297a0a369e9d6f3fa2,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-qemu/tests/usb_mmio_guest.S,675,dda200dabceab59d99a15c36ed556492c42c590fb3de630250a6f05b1a7e9d7b,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
-qemu/tests/usbip_guest.S,825,052afa9fef6dbb3a8d9026c2c12c18158a1bfb4d79b6e693fe8349be8b6ace37,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
+qemu/tests/uart_mmio_guest.S,284,d767f4c29f7e2680357b126a98ed450ce59a752bbd25b4297a0a369e9d6f3fa2,MIT,Authored software/test,Standalone authored source or regression fixture.
+qemu/tests/usb_mmio_guest.S,675,dda200dabceab59d99a15c36ed556492c42c590fb3de630250a6f05b1a7e9d7b,MIT,Authored software/test,Standalone authored source or regression fixture.
+qemu/tests/usbip_guest.S,825,052afa9fef6dbb3a8d9026c2c12c18158a1bfb4d79b6e693fe8349be8b6ace37,MIT,Authored software/test,Standalone authored source or regression fixture.
 toruca-reference/copy_details_render_test.py,4151,792727862165ef308e7fd9af8634ce29a942bcfd8d2bc768b9561a8234553623,MIT,Authored software/test,Standalone authored source or regression fixture.
 toruca-reference/details-render-test/PRIVATE/DOCOMO/TORUCA/TRC004/TORUC001.TRC,801,5ec53f16124d30fa3e13678c9899b186dcc2ebc11b39d1ba9497299e046ac804,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
 toruca-reference/details-render-test/README.md,3598,a66a386fa0c43911629dcd062a0c4fe7e4775ef8ce97a1fa5e27de8a2e9ab501,CC-BY-4.0,Research/documentation/data/demo,"Research record, curated inventory, test specimen, or generated demo."
