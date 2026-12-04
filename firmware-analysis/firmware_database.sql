@@ -1251,3 +1251,24 @@ INSERT INTO ipl_annotation VALUES ('resident', 0x801d1828, 'memset_bytes', 'corr
 INSERT INTO ipl_annotation VALUES ('resident', 0x801d1850, 'memcpy_words', 'corroborated', 'Copies words using post-indexed LDR and STR against a byte-count bound.', NULL);
 INSERT INTO ipl_annotation VALUES ('resident', 0x801d1874, 'memset_words', 'corroborated', 'Writes a repeated full word and advances four bytes against a byte-count bound.', NULL);
 INSERT INTO ipl_annotation VALUES ('resident', 0x801bfe44, 'CRC-32 codec helper', 'corroborated', 'A complemented bytewise table update and the recovered IEEE table corroborate CRC-32. Called by the inflater at 0x801cf464.', 'flash.ipl-inflate-integrity');
+
+
+-- Previously recorded public aggregate export result, required as a relation target.
+INSERT INTO finding VALUES
+('dtm.export.host-complete','DTM backup','handset_observed',NULL,NULL,'MoapLTool compatibility report; owner-supplied physical run','Unmodified upstream MoapLTool completed and host-validated a P905i DTM export: 1,404 records, 72,666,382 content bytes, ordinary shutdown.','The handset later displayed an unresolved generic path-write error; it does not establish the destination or invalidate host archive validation.');
+INSERT INTO finding_assessment VALUES
+('dtm.export.host-complete','high','Physical ordinary export completed; upstream archive validation and aggregate record totals were reported.');
+
+-- Sanitized Phases 40–44 DTM restoration findings.
+INSERT INTO finding VALUES
+('dtm.restore-repeatable-failure','DTM restoration','handset_observed',NULL,NULL,'P905I_DTM_RESTORATION_RESEARCH.md#transfer-failure-exactly-measured','Two physical restores with the same source and unchanged upstream MoapLTool both accepted preparation, transmitted 1,275 complete records, then stopped at fragment 20 of record 1276 after 320 of 2,037 bytes. Phase 43 usbmon independently captured the partial completion; handset remained operational after reboot.','Device-side cause, application consumption, and persistence remain unknown; no completed restoration is established.'),
+('dtm.restore-partial-effects','DTM restoration','inferred',NULL,NULL,'P905I_DTM_RESTORATION_RESEARCH.md#phase-42-post-restore-evidence','Phase 41 validated export and Phase 42 comparison found source-like values for two earlier restore-plan records and 48 source records absent from export, all after failure. Evidence is consistent with possible partial persistent restoration.','Export absence does not prove deletion; identical files do not prove rewriting; full import semantics remain unverified.'),
+('dtm.restore-usbmon-observation','USB subsystem','handset_observed',NULL,NULL,'P905I_DTM_RESTORATION_RESEARCH.md#what-usbmon-establishesand-does-not','Phase 43 passive usbmon recorded 149,826 packets with zero drops, submitted frame, 320-byte completion with status -2 after 5.000188 seconds, successful cleanup, and later disconnect during reboot.','usbmon does not prove STALL, device-side receipt, persistent writes, or unpolled activity.');
+INSERT INTO finding_assessment VALUES
+('dtm.restore-repeatable-failure','high','Two logs match at the failed request; independent Phase 43 usbmon confirms submitted bytes and actual length.'),
+('dtm.restore-partial-effects','moderate','Manifest/content comparisons show source-like outcomes and post-failure export absences; normal handset activity/export variability remain alternatives.'),
+('dtm.restore-usbmon-observation','high','Passive capture reports zero drops; interpretation is limited to host-visible transactions.');
+INSERT INTO relation VALUES
+('dtm.restore-repeatable-failure','dtm.export.host-complete','Import and export use the same upstream host tool but are separate capabilities'),
+('dtm.restore-partial-effects','dtm.restore-repeatable-failure','Post-restore comparison provides limited context after incomplete transfer'),
+('dtm.restore-usbmon-observation','dtm.restore-repeatable-failure','Independent URB evidence corroborates the short write');

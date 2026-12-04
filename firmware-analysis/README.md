@@ -52,3 +52,8 @@ The next offline comparison can use recovered app samples and the factory regist
 ## MoapLTool backup compatibility
 
 The [sanitized compatibility report](MOAPLTOOL_COMPATIBILITY.md) records a completed, host-validated ordinary P905i DTM export using upstream MoapLTool unchanged. It documents the local CP label, profile evidence, record totals, internal RFS and Java-store coverage, OneNAND comparison, the handset's unresolved path-write message, and the boundary between verified export and unverified restore. The practical command and safety scope are in [`../P905I_MOAPLTOOL_HOWTO.md`](../P905I_MOAPLTOOL_HOWTO.md). Raw DTM captures, decoded backup data, private records, and firmware payloads are not included.
+
+
+## DTM restore research
+
+The P905i has verified DTM backup compatibility, but not a completed restore. Two unchanged upstream restores failed at the same partial transfer, and a later host-valid backup suggests possible partial persistent effects. The complete Phases 28–44 summary, offsets, evidence, and limitations are in [P905I_DTM_RESTORATION_RESEARCH.md](../P905I_DTM_RESTORATION_RESEARCH.md).

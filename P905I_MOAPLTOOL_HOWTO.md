@@ -47,7 +47,7 @@ A successful host-side result should be checked using the upstream offline inspe
 
 The completed export included internal RFS-backed files and the existing Java application store. It did not export a microSD volume. Comparison against the reconstructed OneNAND listing found all 62 Java-store entries at matching paths and sizes; 55 of 56 file payloads were byte-identical, with one ScratchPad difference of unresolved cause.
 
-**Not covered:** restore, writing modified records, firmware updates, raw flash extraction, fresh i-appli installation, or custom firmware deployment. Restoration remains unverified and this guide gives no instructions for it.
+**Not covered by the backup procedure:** restore commands, writing modified records, firmware updates, raw flash extraction, fresh i-appli installation, or custom firmware deployment. Two ordinary restore attempts were later made and both failed at the same partial transfer; full restoration remains unverified. This page is not a restore guide. See [the separate restoration report](P905I_DTM_RESTORATION_RESEARCH.md) for results and evidence boundaries.
 
 For the evidence and uncertainty grading, read [the compatibility report](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md).
 
@@ -93,3 +93,8 @@ After progress, the handset displayed `処理に失敗しました / 指定さ�
 ### Diagnostic feedback for MoapLTool
 
 The discrepancy is the useful compatibility report: the standalone operation yielded a valid choice 3/status 0, while the backup's distinct preparation yielded choice 13/status 1 and the backup completed. The implementation does not say that the first is a mandatory gate for the second, and the handset-side reason for the different outcomes is unknown. It may help to label `ready` explicitly as the result of that standalone query, show its choice and raw status, and distinguish a valid but semantically unmapped response from transport/session/authorization errors. Documentation could state that this query is not used as a backup preflight in this implementation. No Panasonic-specific cause or automatic retry should be inferred from this single case.
+
+
+## Restoration status update
+
+The export workflow described here is verified; it must not be read as evidence of restore compatibility. Two physical imports using an unchanged Phase 37 archive were accepted through preparation but stopped at the same 320/2,037-byte USB write in play_log.dat. The post-restore backup is host-valid and is consistent with some earlier records persisting, while complete restore and cause remain unknown. No restore procedure is provided here. See [P905I_DTM_RESTORATION_RESEARCH.md](P905I_DTM_RESTORATION_RESEARCH.md).

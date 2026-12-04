@@ -111,7 +111,7 @@ associated with the error remains unidentified.
 The following remain unresolved:
 
 - The cause of the handset-side path-write error.
-- Ordinary DTM restoration compatibility.
+- Complete DTM restoration; two attempts stopped at the same partial write, with possible but unproven persistent effects.
 - Offline installation of newly authored i-appli.
 - Native application deployment.
 - Custom firmware deployment.
@@ -139,9 +139,15 @@ Clock, UIM, lock, and accessory observations are
 secondary, not established causes. See the
 [readiness and preparation analysis](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md#standalone-readiness-query-versus-backup-preparation).
 
+## New finding — DTM restoration stops reproducibly
+
+Two physical restoration attempts using the same unchanged Phase 37 source and upstream MoapLTool both accepted preparation and sent 1,275 complete records. Both stopped at fragment 20 of record 1276, play_log.dat: 320 of 2,037 bytes completed on bulk OUT endpoint 0x03 (64-byte max packet). The failed request was byte-identical. Phase 43 usbmon recorded 149,826 packets with zero drops and showed the USB link active through cleanup; disconnect/re-enumeration occurred later during reboot. Status -2 after 5.000188 seconds is consistent with timeout cancellation, not proof of a stall or physical disconnect. The handset remained operational after both reboots.
+
+The post-restore backup is consistent with some earlier restore data having persisted, but does not prove full restore semantics. Forty-eight source records were absent from that export, all positioned after the failed write; absence from an export does not prove deletion. No corruption or truncation was demonstrated. Full restoration and cause remain unresolved; installing a new i-appli remains unresolved. See [the Phase 28–44 restoration report](P905I_DTM_RESTORATION_RESEARCH.md).
+
 ## Current status
 
-- **Stock-firmware backup:** Physically validated compatibility with unmodified MoapLTool. The export recovered 1,404 records (72,666,382 content bytes, about 69.3 MiB), including internal RFS and existing Java application-management data. Host-side decoding and validation succeeded. Five standalone `ready` requests returned choice 3/status 0; backup uses a distinct choice 12/13 preparation and does not call or gate on `ready`. The handset accepted preparation and the export completed. Why those operation-specific results differed is unknown; observed clock/UIM/lock/accessory states are not established causes. The handset later displayed an unresolved path-write error; restoration remains unverified. See [compatibility findings](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md).
+- **Stock-firmware backup:** Physically validated compatibility with unmodified MoapLTool. The export recovered 1,404 records (72,666,382 content bytes, about 69.3 MiB), including internal RFS and existing Java application-management data. Host-side decoding and validation succeeded. Five standalone `ready` requests returned choice 3/status 0; backup uses a distinct choice 12/13 preparation and does not call or gate on `ready`. The handset accepted preparation and the export completed. Why those operation-specific results differed is unknown; observed clock/UIM/lock/accessory states are not established causes. The handset later displayed an unresolved path-write error. Two subsequent restores were accepted through preparation but stopped at an identical partial transfer; full restore remains unverified. See the [restoration report](P905I_DTM_RESTORATION_RESEARCH.md), [compatibility findings](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md).
 - **Offline new i-appli installation:** no supported, repeatable fresh-install route has been verified. Stock microSD move/restore was demonstrated for an already-installed application; that does not establish an import route for a new package. The i-mode browser path encountered service/UIM gating. The detailed records retain observations and limits.
 - **Firmware and kernel analysis:** the first-stage and resident IPLs, flash layout, update architecture, candidate Linux 2.4.20 payload, initialized RAM, and 325 exported kernel symbols have been analyzed. The kernel candidate's exact boundary and some mapping details remain provisional.
 - **Native Linux execution:** no deployment route for an independently produced native application has been verified. The stock IPL emulator intentionally stops at the first unsupported MMIO read (`0xd41901e4`) rather than guessing a value.

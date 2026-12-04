@@ -95,3 +95,8 @@ The P905i completed a normal MoapLTool backup using interface 0/1, CP label `P90
 ### DTM readiness observations and backup flow distinction
 
 Five standalone ready transactions returned choice 3/status 0. Pinned source shows `service_device(ready)` sends choice 2 and maps choice 3/status to `status_code == 1`; `backup_capture` instead calls `Session.prepare(0, identity)`, which sends choice 12 and expects choice 13/status 1 before separate identity/export requests. These are distinct operations and responses, not one response interpreted differently; backup does not call or gate on standalone ready. The handset accepted preparation and the host validated the completed export. The source and captures do not establish whether internal conditions overlap or why the responses differed. Clock, UIM, lock, and accessory observations are secondary, not causal evidence. The later handset path-write UI error remains separate and unresolved. Details: [`MOAPLTOOL_COMPATIBILITY.md`](MOAPLTOOL_COMPATIBILITY.md#standalone-readiness-query-versus-backup-preparation).
+
+
+## DTM restoration: repeated transfer failure and possible partial effects
+
+Phases 40 and 43 show accepted import preparation and the same 320/2,037-byte incomplete write at play_log.dat record 1276, fragment 20. Phase 43 usbmon independently recorded 149,826 packets with zero drops and USB active through cleanup. The Phase 41 host-valid export and Phase 42 comparison support possible partial persistence, not completed restoration. See [the consolidated Phases 28–44 report](../P905I_DTM_RESTORATION_RESEARCH.md) and aggregate findings dtm.restore-repeatable-failure and dtm.restore-partial-effects in firmware.sqlite.

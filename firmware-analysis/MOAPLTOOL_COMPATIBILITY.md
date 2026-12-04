@@ -1,6 +1,6 @@
 # P905i and MoapLTool compatibility findings
 
-Status: ordinary handset-to-host DTM export was completed and validated on the P905i. Restoration is unverified. No handset operation was performed during preparation of this publication update.
+Status: ordinary handset-to-host DTM export was completed and validated on the P905i. Two physical restoration attempts were made; both stopped at an identical partial transfer, so a complete restoration remains unverified. No handset operation was performed during preparation of this publication update.
 
 ## Summary
 
@@ -52,7 +52,7 @@ The two DTM special records were named `EEPROM` and `NO_CLEAR_BSS`. Their conten
 
 **Verified:** the unchanged upstream tool can perform and decode an ordinary P905i DTM export using communication-mode interface pair 0/1, local CP label `P905i`, regular profile, and default session identity.
 
-**Not verified:** DTM restore, re-import of modified records, firmware or raw-memory writes, fresh i-appli installation, custom native firmware deployment, or the meaning/cause of the handset's path-write error. No restore was attempted. Preserve access controls and handset readiness responses.
+**Not verified:** completed DTM restore, re-import of modified records, firmware or raw-memory writes, fresh i-appli installation, custom native firmware deployment, or the meaning/cause of the handset's path-write error. Two restore attempts accepted preparation but failed at the same partial transfer. Preserve access controls and handset responses.
 
 ## Evidence references
 
@@ -104,3 +104,10 @@ After progress, the handset displayed `処理に失敗しました / 指定さ�
 ### Diagnostic feedback for MoapLTool
 
 The key compatibility observation is the discrepancy between the optional standalone response (choice 3/status 0) and the distinct backup preparation response (choice 13/status 1), followed by a completed export. The code does not require the standalone query before backup. A useful diagnostic improvement would show the raw choice/status and explain that `ready` summarizes only that separate query; documentation could distinguish it from backup preparation. Do not infer a handset-side cause, map status 0 to authorization denial, or add automatic retries without model-specific evidence.
+
+
+## DTM restoration follow-up — Phases 28–44
+
+Two physical restores used the same Phase 37 source and unmodified upstream MoapLTool commit 2d593a2d85a2edec8e1f9be89576b584a2ebad55. Both accepted import preparation, sent 1,275 complete records, and stopped at fragment 20 of record 1276 (play_log.dat), with 320/2,037 bytes completed. Phase 43 used PyUSB 1.3.1 and passive usbmon: 149,826 packets, zero drops, USB active through cleanup, later disconnect during reboot. Status -2 after the 5-second timeout is consistent with cancellation; it does not prove a stall or physical unplug. The handset returned to normal operation after both attempts. See [the consolidated restoration report](../P905I_DTM_RESTORATION_RESEARCH.md) for exact offsets, Phase 42 comparison, corrections, and limits.
+
+The Phase 41 export is host-valid at 1,356 records / 72,485,942 bytes. Its 48 absent Phase 37 records all lie after the failed transfer position, but are not evidence of deletion. chlist returned to Phase 37 content and CPROGP00.DAT reappeared source-identically at pre-failure positions; these are consistent with partial persistent writes, not proof of complete restoration. No corruption or truncation was demonstrated. Root cause and full restore behavior remain unknown. The recurring handset path-write error from backup workflows is a separate unresolved observation.
