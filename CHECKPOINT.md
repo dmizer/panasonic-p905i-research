@@ -330,7 +330,11 @@ Five separate P905i `ready` queries on 2026-12-03 all returned the valid DTM res
 Later, at 23:18 JST, the owner ran the standard backup command directly. Pinned source shows different protocol paths: standalone `ready` sends choice 2 and evaluates choice 3/status; backup calls `Session.prepare(0, identity)` (choice 12/13), followed by separate identity/export requests. Backup neither calls nor gates on standalone ready. The handset accepted preparation with choice 13/status 1 and the host validated 1,404 records / 72,666,382 bytes. These are different requests and responses, not one response interpreted two ways. Whether handset predicates overlap, and why the outcomes differed, are unknown. The later generic handset path-write error is separate and unresolved. See [`firmware-analysis/MOAPLTOOL_COMPATIBILITY.md`](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md#standalone-readiness-query-versus-backup-preparation).
 
 
-## DTM and application status updates
+## Native SD, application, and DTM status updates
+
+### Native SD backup and recovery (2026-12-06)
+
+README navigation now identifies MoapLTool `sdbackup`/`sdrestore` with `contents2` as the primary physically demonstrated P905i application-recovery path. Phase 46 supplied the complete recovery source; Phase 61 demonstrated restoration of the original application inventory and a working Puyo launch. Phase 84 used a pre-exit contents2 capture to distinguish file restoration from later JAM inventory processing. Phase 88 used the native restore path for the first physical HelloWorld menu registration and launch. This is application/user-store recovery, not complete firmware recovery. MoapLTool's DTM/PDTF export and failed restoration experiments remain documented separately; Yuu advised against routine DTM/PDTF restoration, whose emergency-recovery value is unverified. See the README and `SD_RESTORE_RESEARCH.md`.
 
 ### Offline HelloWorld installation — Phase 88 (2026-12-06)
 

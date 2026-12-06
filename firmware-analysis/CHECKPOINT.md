@@ -23,7 +23,11 @@ Five separate P905i `ready` queries on 2026-12-03 all returned valid choice 3/st
 Later, at 23:18 JST, the owner ran the standard backup command directly. Pinned source shows different protocol paths: `ready` sends choice 2 and evaluates choice 3/status; backup calls `Session.prepare(0, identity)` (choice 12/13), followed by distinct identity/export requests. Backup neither calls nor gates on the standalone query. The handset accepted preparation with choice 13/status 1 and the host validated 1,404 records / 72,666,382 bytes. The host is not interpreting one response two ways. Whether the handset conditions overlap, and why results differed, are unknown. The later handset path-write error is separate and unresolved. See [`firmware-analysis/MOAPLTOOL_COMPATIBILITY.md`](MOAPLTOOL_COMPATIBILITY.md#standalone-readiness-query-versus-backup-preparation).
 
 
-## DTM and application status updates
+## Native SD, application, and DTM status updates
+
+### Native SD recovery and method priority (2026-12-06)
+
+The public README now leads with MoapLTool native `sdbackup`/`sdrestore` and the project's demonstrated `contents2` application-store recovery. Phase 46 is the preserved complete recovery source; Phase 61 restored the original inventory and Puyo launched. Phase 84 compared pre-exit and post-startup captures; Phase 88 achieved HelloWorld menu registration and launch through native restoration and normal stock processing. This logical application/user-data recovery does not recover complete firmware. DTM/PDTF export remains valuable research, but complete restoration is unverified; Yuu recommended against routine DTM/PDTF restoration and its emergency-fallback role is also unverified. Logging and artifact verification guidance is in the README.
 
 ### P905i application-system reference and Phase 88 (2026-12-06)
 

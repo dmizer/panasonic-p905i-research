@@ -1371,3 +1371,17 @@ UPDATE finding_assessment SET basis='Two physical attempts establish incomplete 
 UPDATE finding_assessment SET basis='Passive capture reports zero drops and correlates the URB sequence; interpretation is limited to host-visible transactions.' WHERE finding_id='dtm.restore-usbmon-observation';
 UPDATE relation SET relationship='Import and export use the same validated upstream host tool but are separate capabilities' WHERE source_id='dtm.restore-repeatable-failure' AND target_id='dtm.export.host-complete';
 UPDATE relation SET relationship='Independent URB evidence corroborates the repeatable short write' WHERE source_id='dtm.restore-usbmon-observation' AND target_id='dtm.restore-repeatable-failure';
+
+-- README method hierarchy correction: native SD is the demonstrated P905i
+-- application-recovery route; DTM/PDTF restoration and its emergency role
+-- remain unverified.
+INSERT OR REPLACE INTO finding
+    (id,area,evidence,address_space,address,source,result,unresolved)
+VALUES
+    ('publication.native-sd-primary-20261206','publication','documented',NULL,NULL,
+     'README backup/recovery section; SD_RESTORE_RESEARCH.md; Phase 46, 61, 84, 88 reports; upstream MoapLTool README section 7',
+     'MoapLTool sdbackup/sdrestore with contents2 is the primary physically demonstrated P905i application-store recovery route. Phase 46 preserved the recovery set; Phase 61 restored the original inventory; Phase 84 compared pre-exit and post-startup captures; Phase 88 installed and launched HelloWorld through native SD restoration and stock processing. This does not recover complete firmware.',
+     'Complete PDTF restoration has not been demonstrated on the P905i. Yuu advised against routine DTM/PDTF restoration; its proposed emergency-recovery role remains unverified.');
+INSERT OR REPLACE INTO finding_assessment (finding_id,confidence,basis)
+VALUES ('publication.native-sd-primary-20261206','high',
+        'Multiple owner-observed physical operations and preserved native backup comparisons support application inventory recovery and the Phase 88 HelloWorld result; scope is limited to logical contents2/user-store data.');

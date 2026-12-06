@@ -31,6 +31,11 @@ Contributions, additional hardware documentation and
 collaboration with the Japanese feature-phone preservation
 community are welcome.
 
+**Backup and recovery:** the primary physically demonstrated
+P905i method is native Panasonic SD backup/restoration through
+MoapLTool `sdbackup` and `sdrestore`. See
+[the method, evidence, and limits](#p905i-backup-and-recovery-methods).
+
 ## Breakthrough — offline HelloWorld on the P905i (December 6, 2026)
 
 We have now installed and launched a project-authored DoJa
@@ -80,133 +85,40 @@ reconstruction from the preserved class behavior; the original
 `.java` file was not retained. No application JAR or proprietary
 handset payload is distributed.
 
-## Latest breakthrough — December 3, 2026
+## P905i backup and recovery methods
 
-### Verified MoapLTool backup compatibility
+For P905i application and user-data recovery, **native Panasonic SD backup and restoration is the primary method demonstrated by this project**. MoapLTool exposes this native path as `sdbackup` and `sdrestore`; its documented backup scopes include `contents2`. The commands operate on the handset's native SD backup tree and Path_List/Link_List, not on a raw firmware image. See the upstream [MoapLTool README, section 7](https://github.com/saga0324/MoapLTool#readme), the project [SD restore research](SD_RESTORE_RESEARCH.md), [SD card restore summary](SD_CARD_RESTORE_SUMMARY.md), and the [application-system reference](firmware-analysis/IAPPLI_APPLICATION_SYSTEM.md).
 
-The Panasonic P905i has been successfully backed up
-using unmodified upstream MoapLTool.
+### Native SD: demonstrated P905i application recovery
 
-Analysis of the recovered stock firmware resolved two
-previously outstanding compatibility questions:
+The project used a `contents2` backup to preserve the internal user/application-store state. The exported OMT_USER tree and its path lists describe which files a later restore will process; files merely present elsewhere on the card but omitted from Path_List are not part of that restore set. `contents2` is a logical user-data/application-store scope. It is **not** a full firmware, bootloader, raw flash, or whole-device image.
 
-- The correct CP model label is `P905i`, confirmed
-  through static analysis of `libdtm.so`.
-- The existing regular DTM archive profile is compatible
-  with the handset's export format.
+The key demonstrated steps are:
 
-Both findings were subsequently validated through a
-successful physical handset backup.
+1. **Phase 46:** acquired the first standard native `contents2` backup with upstream MoapLTool. The preserved OMT_USER tree became the known-good application recovery source.
+2. **Phases 48, 49 and 61:** native `sdrestore` returned successfully. In Phase 61, restoring the complete, unmodified Phase 46 tree recovered the original application inventory after an abbreviated restore had left the visible list empty; the owner confirmed Puyo launched. This demonstrated application-store/inventory recovery, not firmware recovery.
+3. **Phase 84:** performed an intermediate contents2 capture after native restoration but before the normal test-mode exit/startup, then compared it with a separate post-startup capture. The candidate files were visible in the pre-exit export but absent from the later active path list and JavaSys inventory. This separated file restoration from subsequent JAM inventory processing; it was diagnostic, not a successful installation.
+4. **Phase 88:** the corrected native SD fixture included HelloWorld in the effective Path_List and used the owner-directed JavaSys reconstruction trigger, based on Yuu's advice, plus an HTTP-form outer ADF URL. After stock processing, HelloWorld appeared in the ordinary menu and launched with the expected output. The detailed chronology records two ineffective attempts and the Path_List staging error; the result is one physical P905i demonstration, not a universal installer.
 
-No modifications to MoapLTool or the handset firmware
-were required.
+Native SD restoration copies the selected listed data through the handset's file-oriented service. A successful protocol status alone does not guarantee that JAM registers a package or that it launches. Application-store recovery is a logical recovery capability; it cannot restore damaged firmware, boot code, or an entire flash image. Preserve the original backup unchanged, stage only a verified copy, inspect Path_List/Link_List, and compare manifests and SHA-256 hashes before and after operations.
 
-### Backup results
+For physical operations, preserve complete MoapLTool logs using `-savelog` and verbose logging where supported. When a harness calls upstream protocol functions directly instead of the CLI, initialize the upstream logging configuration explicitly and confirm that the persistent log was actually produced. Retain operation responses, elapsed times, handset observations, before/after manifests, and separate diagnostic captures. Safely unmount the card before switching USB modes; do not infer registration from progress bars or a success status alone. The private Phase 46 recovery materials and raw logs are not distributed.
 
-| Measurement | Result |
-|---|---|
-| Total exported records | 1,404 |
-| Recovered content | 72,666,382 bytes (69.3 MiB) |
-| Filesystem records | 1,402 |
-| Directories | 103 |
-| Regular files | 769 |
-| Symbolic links | 530 |
-| Additional records | EEPROM and NO_CLEAR_BSS |
-| Host backup validation | Passed |
-| MoapLTool modifications | None |
+### DTM/PDTF: valuable export research; restoration unverified
 
-The export includes internal user storage and the
-existing Java application store, including ADF/JAR
-pairs, ScratchPads, SDF files, and shared JAM
-application-management records.
+DTM/PDTF work remains useful for understanding and exporting handset state. The project physically completed and validated one DTM export with unmodified MoapLTool: 1,404 records and 72,666,382 content bytes, including internal RFS and Java application-management data. Against the OneNAND reconstruction, 62 Java-store entries matched by path and size and 55 of 56 compared payloads were byte-identical; one ScratchPad differed for an unresolved reason. See the [MoapLTool compatibility report](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md). The how-to documents DTM export only; it is not a restoration guide.
 
-Comparison against previously reconstructed OneNAND
-filesystem data produced the following results:
-
-- All 62 Java-store entries matched by path and size.
-- 55 of 56 file payloads were byte-identical.
-- One ScratchPad differed for an unresolved reason.
-
-These results provide independent physical validation
-of the earlier XSR2 filesystem reconstruction.
-
-The export also includes records from a second internal
-RFS volume not represented in the previous XSR2 0b
-filesystem listing.
-
-### Significance
-
-This establishes a practical logical backup capability
-for the P905i without requiring raw flash extraction.
-
-It also demonstrates that the stock DTM export
-mechanism includes existing i-appli registration and
-management data, providing a new source of evidence
-for ongoing application-lifecycle research.
-
-Credit goes to the MoapLTool developers for providing
-the underlying software that made this possible.
-Our contribution is the investigation and physical
-validation of P905i compatibility.
-
-### Known limitations
-
-Although the host backup completed and validated,
-the handset displayed a path-write error after showing
-backup progress and subsequently rebooted. The host-side
-archive was saved successfully. The handset-side path
-associated with the error remains unidentified.
-
-The following remain unresolved:
-
-- The cause of the handset-side path-write error.
-- Complete DTM restoration; two attempts stopped at the same partial write, with possible but unproven persistent effects.
-- Repeatability and compatibility of the demonstrated HelloWorld installation path on additional P905i units or other models.
-- Independent native Linux application deployment.
-- Custom firmware deployment.
-
-No personal backup contents, raw USB captures,
-application payloads, or private handset data are
-distributed through this repository.
-
-### Handset readiness and compatibility caveats
-
-Successful P905i backup compatibility was established
-only after investigating difficulties involving handset
-readiness and session initialization.
-
-Earlier unsuccessful attempts did not establish that
-the handset was incompatible with MoapLTool. Five
-standalone `ready` queries returned choice 3/status 0.
-Source inspection shows backup instead uses a distinct
-choice 12/13 preparation operation; it does not call or
-gate on standalone `ready`. The handset accepted that
-preparation and the backup completed. The host is not
-interpreting one response two ways, and the reason for
-the different operation-specific results is unknown.
-Clock, UIM, lock, and accessory observations are
-secondary, not established causes. See the
-[readiness and preparation analysis](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md#standalone-readiness-query-versus-backup-preparation).
-
-## New finding — DTM restoration stops reproducibly
-
-Two physical restoration attempts using the same unchanged Phase 37 source and upstream MoapLTool both accepted preparation and sent 1,275 complete records. Both stopped at fragment 20 of record 1276, play_log.dat: 320 of 2,037 bytes completed on bulk OUT endpoint 0x03 (64-byte max packet). The failed request was byte-identical. Phase 43 usbmon recorded 149,826 packets with zero drops and showed the USB link active through cleanup; disconnect/re-enumeration occurred later during reboot. Status -2 after 5.000188 seconds is consistent with timeout cancellation, not proof of a stall or physical disconnect. The handset remained operational after both reboots.
-
-The post-restore backup is consistent with some earlier restore data having persisted, but does not prove full restore semantics. Forty-eight source records were absent from that export, all positioned after the failed write; absence from an export does not prove deletion. No corruption or truncation was demonstrated. Full restoration and cause remain unresolved; installing a new i-appli remains unresolved. See [the Phase 28–44 restoration report](P905I_DTM_RESTORATION_RESEARCH.md).
+Yuu, MoapLTool's developer, recommended against routine DTM/PDTF restoration. The project retains this route as a possible **emergency fallback only**, and that role remains unverified on the P905i. Two physical DTM restoration attempts accepted preparation but stopped at the same partial write: 320 of 2,037 bytes at fragment 20 of record 1276. usbmon status `-2` after five seconds is consistent with timeout cancellation; it does not prove a stall, disconnection at that point, or persistent receipt. Complete PDTF restoration has **not** been physically demonstrated on this P905i. No one should treat the export result as proof of restore capability. Full details are in the [Phase 28–44 restoration report](P905I_DTM_RESTORATION_RESEARCH.md).
 
 ## Current status
 
-- **Offline HelloWorld installation and execution:** demonstrated once on the tested P905i using the Phase 88 native SD restore and stock JavaSys reconstruction path. HelloWorld appeared in the ordinary menu and displayed “Hello, World!”. See the [full application-system reference](firmware-analysis/IAPPLI_APPLICATION_SYSTEM.md) and [corrected Phase 88 chronology](firmware-analysis/PHASE88_HELLOWORLD_SUCCESS.md). This result is model/firmware specific; no universal installer is claimed.
-- **Native SD restore:** the standard operation restored the tested complete fixture and preserved stock JAM checks. Path_List membership, ordinary wrapper compatibility, and JavaSys reconstruction state mattered in the successful experiment. This does not establish that every package, handset generation, or restore tree is compatible.
-- **DTM/PDTF system restoration:** still unverified. Two earlier DTM restore experiments stopped reproducibly as described below; they are distinct from the successful native SD application experiment.
-
-- **Stock-firmware backup:** Physically validated compatibility with unmodified MoapLTool. The export recovered 1,404 records (72,666,382 content bytes, about 69.3 MiB), including internal RFS and existing Java application-management data. Host-side decoding and validation succeeded. Five standalone `ready` requests returned choice 3/status 0; backup uses a distinct choice 12/13 preparation and does not call or gate on `ready`. The handset accepted preparation and the export completed. Why those operation-specific results differed is unknown; observed clock/UIM/lock/accessory states are not established causes. The handset later displayed an unresolved path-write error. Two subsequent restores were accepted through preparation but stopped at an identical partial transfer; full restore remains unverified. See the [restoration report](P905I_DTM_RESTORATION_RESEARCH.md), [compatibility findings](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md).
-- **Offline new i-appli installation:** a physical HelloWorld installation and launch was demonstrated on this P905i on 2026-12-06. The successful configuration combined a complete candidate Path_List, a stock JavaSys CRC-reconstruction trigger based on Yuu's guidance relayed by the owner, and an HTTP-form outer ADF URL. The owner intervened to add the reconstruction trigger after two ineffective attempts; one earlier attempt also used an incorrect Path_List due to a Codex staging error. See the chronology report. Repeatability across handsets and a general-purpose installer remain unestablished.
-- **Firmware and kernel analysis:** the first-stage and resident IPLs, flash layout, update architecture, candidate Linux 2.4.20 payload, initialized RAM, and 325 exported kernel symbols have been analyzed. The kernel candidate's exact boundary and some mapping details remain provisional.
+- **Native SD application recovery:** physically demonstrated, including recovery of the original application inventory from the complete Phase 46 `contents2` set. This is the primary demonstrated P905i application recovery method.
+- **Offline HelloWorld installation and execution:** demonstrated once on this P905i through native SD restoration and unmodified stock JAM processing. See the [system reference](firmware-analysis/IAPPLI_APPLICATION_SYSTEM.md) and [Phase 88 chronology](firmware-analysis/PHASE88_HELLOWORLD_SUCCESS.md). Repeatability on other devices or firmware revisions is unverified.
+- **DTM/PDTF export:** one complete host-validated export. **Complete DTM/PDTF restoration:** unverified; two restore attempts stopped reproducibly. Yuu advised against routine use; emergency-recovery value remains untested.
+- **Complete firmware recovery:** not demonstrated by contents2 recovery or by the incomplete DTM/PDTF attempts. No full firmware restore has been performed.
 - **Native Linux execution:** no deployment route for an independently produced native application has been verified. The stock IPL emulator intentionally stops at the first unsupported MMIO read (`0xd41901e4`) rather than guessing a value.
-- **QEMU:** QEMU 10.0.13 additions provide the strict `p905i` reference machine and separate experimental labs. USB, UART, GPIO, and framebuffer lab behavior is synthetic or evidence-bounded; passing a lab regression is not proof of corresponding handset behavior.
-- **USB:** host USB transport v1 and the system-mode USB/IP/VHCI synthetic integration are frozen baselines. Owner-supplied physical communication-mode descriptor and benign modem-query observations are recorded separately from emulation results. No firmware update or flash write was performed.
-- **Display clock:** an ARMv6 renderer produces deterministic `12:34:56 / 2026-12-02` framebuffer output. It does not use a verified P905i RTC, timer, or LCD driver path.
+- **QEMU:** QEMU 10.0.13 additions provide the strict `p905i` reference machine and separate experimental labs. USB, UART, GPIO, and framebuffer lab behavior is synthetic or evidence-bounded; they do not emulate the complete stock handset/JAM environment.
+- **USB and display:** the host USB transport and synthetic USB/IP/VHCI integration are frozen baselines. The ARMv6 clock renderer produces deterministic framebuffer output but does not use a verified P905i RTC, timer, or LCD driver path.
 
 ## Project history
 
@@ -278,6 +190,8 @@ Reports separate: (1) direct binary or filesystem observations, (2) static rever
 - `tools/native_adf_layout.py` — offline inspector/builder for the documented native ADF wrapper fields; it does not install apps or supply trust or binding data.
 - [P905i i-appli application-system reference](firmware-analysis/IAPPLI_APPLICATION_SYSTEM.md) — consolidated architecture, storage formats, management lifecycle and evidence limits.
 - [Phase 88 HelloWorld success and chronology](firmware-analysis/PHASE88_HELLOWORLD_SUCCESS.md) — physical result, earlier failed attempts, owner intervention and causal limits.
+- [Native SD restore research](SD_RESTORE_RESEARCH.md) and [card restore summary](SD_CARD_RESTORE_SUMMARY.md) — native restore path, Path_List behavior and recovery evidence.
+- [DTM/PDTF restoration research](P905I_DTM_RESTORATION_RESEARCH.md) — historical export/restore analysis; complete P905i restoration remains unverified.
 - `P905I_MOAPLTOOL_HOWTO.md` — tested ordinary backup configuration, prerequisites and limits; not a restoration guide.
 - `artifacts/moapltool/` — two sanitized, metadata-stripped handset-screen photographs with translated captions.
 - `firmware-analysis/derived/kernel-candidate/kernel-exports.tsv` — 325 recovered exports; candidate boundaries and mapping caveats are documented alongside it.
