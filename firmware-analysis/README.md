@@ -2,9 +2,9 @@
 
 For a read-only search for retained official update packages, version tokens, and history records, see the [archival update-artifact inventory](UPDATE_ARTIFACT_INVENTORY.md).
 
-The follow-up recovered the JAM and browser ARM ELF binaries and mapped the installed application slots against the factory tree and the saved microSD move. See the [JAM and application storage analysis](JAM_ANALYSIS.md) for the newer results and HelloWorld compatibility check.
+The follow-up recovered the JAM and browser ARM ELF binaries and mapped the installed application slots against the factory tree and the saved microSD move. The later [application-system reference](IAPPLI_APPLICATION_SYSTEM.md) consolidates the resulting store, metadata, lifecycle and physical HelloWorld findings.
 
-The [offline installation routes](OFFLINE_INSTALL_ROUTES.md) report traces the browser OBJECT type check and JAM URL helpers, ranks the supported and candidate routes, and records the next host-only experiment.
+The [offline installation routes](OFFLINE_INSTALL_ROUTES.md) preserves the earlier browser/JAM route analysis and marks its pre-Phase-88 conclusion as superseded. The successful one-device result and its corrected chronology are in [Phase 88](PHASE88_HELLOWORLD_SUCCESS.md).
 
 2026-11-28. Inputs are user-supplied dumps from their P905i. All firmware inspection used private local working copies. The handset and its USB connection were untouched.
 
@@ -42,11 +42,11 @@ The reconstruction script reads only `raw/`. It reassembles logical sectors usin
 
 ## Offline installation and clock status
 
-The standard USB investigation established synchronization categories, including ToruCa, but found no documented USB iAppli install operation. A genuine previously installed app moved to microSD as an SB1 plus TKM and launched after restoration. Fresh registration from a JAR/JAM through that format is still open. ToruCa can present an i-mode destination selection, while the existing local URL experiments left file access and Java Application Manager dispatch unverified. These distinctions still apply after locating the internal store. [Datalink profile](../DATALINK_PROFILE_TRACE.md) · [microSD round trip](../IAPPLI_MOVE_20261127.md) · [Browser handoff](../BROWSER_INSTALL_HANDOFF.md) · [Checkpoint](../CHECKPOINT.md)
+The standard USB investigation established synchronization categories, including ToruCa, but found no documented USB iAppli install operation. A genuine previously installed app moved to microSD as an SB1 plus TKM and launched after restoration. This document's earlier uncertainty about fresh registration predates Phase 88: the later native SD restore plus stock JavaSys reconstruction physically installed and launched HelloWorld on the tested handset. ToruCa can present an i-mode destination selection, while prior local URL experiments did not establish a browser-local installation route. [Application-system reference](IAPPLI_APPLICATION_SYSTEM.md) · [Phase 88 chronology](PHASE88_HELLOWORLD_SUCCESS.md) · [Datalink profile](../DATALINK_PROFILE_TRACE.md) · [microSD round trip](../IAPPLI_MOVE_20261127.md)
 
 For the clock, the preserved DoJa reference supports reading the handset clock through Java time APIs. Landscape drawing, hiding soft labels and backlight control have model-aware API leads. Power-saving and inactive standby rules limit backlight control. Standby behavior and the infrared remote-control API need their own model and runtime checks. The staged DoJa JAR/JAM pair verified in this project is the HelloWorld installation probe. A runnable build of the custom clock was not located during this pass. DoJa reference clock notes (referenced artifact excluded from this release) · [HelloWorld probe](../toruca-reference/local-adf-test/README.md#specimen-and-payload)
 
-The next offline comparison can use recovered app samples and the factory registration sets to determine which metadata files JAM reads, which it writes, and what it treats as authoritative. A verified install interface is still needed before any handset experiment.
+The Phase 88 experiment has demonstrated a physical install and launch on the tested handset. Follow-up should focus on reproducibility, portability and the remaining metadata semantics identified in the application-system reference, rather than repeating that experiment unchanged.
 
 
 ## MoapLTool backup compatibility

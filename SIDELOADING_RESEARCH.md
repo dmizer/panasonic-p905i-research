@@ -1,5 +1,7 @@
 # Panasonic P905i iAppli sideloading research
 
+**P905i status update (2026-12-06):** This research remains useful for distinguishing the later-model FUSE sideloader from P905i storage and native SD mechanisms. Its earlier implication that no offline authored-app route had been demonstrated is superseded for one P905i experiment: Phase 88 physically registered and launched HelloWorld after a native SD restore and stock JavaSys reconstruction. See [the consolidated system reference](firmware-analysis/IAPPLI_APPLICATION_SYSTEM.md) and [Phase 88 chronology](firmware-analysis/PHASE88_HELLOWORLD_SUCCESS.md). This does not make the later-model script a P905i-compatible installer.
+
 Research date: 2026-11-21. Scope: published evidence and local static inspection. No hardware operations were performed.
 
 ## Verified projects and what they establish

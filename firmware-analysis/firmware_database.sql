@@ -1272,3 +1272,102 @@ INSERT INTO relation VALUES
 ('dtm.restore-repeatable-failure','dtm.export.host-complete','Import and export use the same upstream host tool but are separate capabilities'),
 ('dtm.restore-partial-effects','dtm.restore-repeatable-failure','Post-restore comparison provides limited context after incomplete transfer'),
 ('dtm.restore-usbmon-observation','dtm.restore-repeatable-failure','Independent URB evidence corroborates the short write');
+
+-- Consolidated P905i application-system findings, sanitized for public release.
+INSERT INTO finding VALUES
+('iappli.java-store-architecture','i-appli application store','static_bytes',NULL,NULL,
+ 'IAPPLI_APPLICATION_SYSTEM.md#internal-application-store',
+ 'Recovered P905i specimens use numbered ADF/JAR/SP/SDF paths with shared JavaSys, entry, JavaAdl and JavaExe manager objects. The native SD restore set, file presence, JAM inventory, menu visibility and launch are distinct stages.',
+ 'The full entry schema and some auxiliary manager state remain unresolved.'),
+('iappli.adf-wrapper-layout','Native ADF format','static_bytes',NULL,NULL,
+ 'IAPPLI_APPLICATION_SYSTEM.md#native-adf-wrapper-and-embedded-descriptor',
+ 'The installed ADF has an observed 0x9b8-byte little-endian native prefix followed by embedded JAM data. A host serializer reproduced a factory-derived installed positive control byte for byte.',
+ 'APTYPE semantics and several wrapper-tail fields remain unknown; format compatibility alone is not eligibility.'),
+('iappli.javasys-reconstruction','JavaSys recovery','static_code',NULL,NULL,
+ 'IAPPLI_APPLICATION_SYSTEM.md#javasys-inventory-menu-order-and-recovery',
+ 'Stock code validates JavaSys CRC and has a mismatch reconstruction path that scans 100 application slots and rebuilds ordinary manager state. Physical P905i experiments corroborated order reconstruction and the Phase 88 HelloWorld registration result.',
+ 'Checksum mismatch is not an authorization bypass; exact treatment of every application and failure condition remains bounded to reviewed code/device evidence.'),
+('iappli.sdf-conditional','SDF and application metadata','static_code',NULL,NULL,
+ 'IAPPLI_APPLICATION_SYSTEM.md#sdf-and-application-metadata',
+ 'The traced JavaSys reconstruction SDF read is conditional and correlates strongly with TrustedAPID; 3 active JavaSys applications lack SDF, and HelloWorld launched without one.',
+ 'This establishes that SDF is not universally required, not that all application features work without it.'),
+('iappli.path-list-boundary','Native SD restoration','handset_observed',NULL,NULL,
+ 'IAPPLI_APPLICATION_SYSTEM.md#native-sd-backuprestore-dtm-and-path-lists',
+ 'The native restore consumes the card Path_List and Link_List as file inputs. Candidate bytes omitted from Path_List were not part of the effective restore set in two Phase 88 attempts.',
+ 'The file restore response alone does not establish later JAM enumeration, eligibility, or execution.'),
+('iappli.helloworld-phase88','P905i offline application execution','handset_observed',NULL,NULL,
+ 'PHASE88_HELLOWORLD_SUCCESS.md#completion-evidence',
+ 'On 2026-12-06 the owner confirmed project-authored HelloWorld appeared in the P905i menu, launched normally, and showed expected output after the corrected native SD restore and stock JavaSys reconstruction workflow.',
+ 'Single physical P905i and fixture. The successful run combined complete candidate paths, checksum-triggered reconstruction, and HTTP-form outer ADF; the checksum trigger was introduced mid-experiment by the owner citing Yuu. No universal installer or cross-model compatibility is claimed.'),
+('iappli.sd-bind-not-required-demonstrated','SD_BIND and application installation','handset_observed',NULL,NULL,
+ 'IAPPLI_APPLICATION_SYSTEM.md#phase-88-helloworld-installation-and-launch',
+ 'The successful HelloWorld fixture launched without adding HelloWorld-specific SD_BIND, TRUST, certificate, binding, or SDF material; stock eligibility processing remained active.',
+ 'This negative result is limited to the tested package and P905i; it does not establish the role of SD_BIND for unrelated storage APIs or applications.');
+
+INSERT INTO finding_assessment VALUES
+('iappli.java-store-architecture','high','Repeated reconstructed and handset-generated application-store specimens correlate numbered payload directories and shared manager objects.'),
+('iappli.adf-wrapper-layout','high','The layout was compared across descriptors and byte-matched against a recovered factory-derived installed positive control.'),
+('iappli.javasys-reconstruction','high','Static CRC and slot-scan code agrees with multiple physical JavaSys differentials and the Phase 88 menu result.'),
+('iappli.sdf-conditional','high','Conditional read path, TrustedAPID correlation, and active no-SDF applications provide independent evidence.'),
+('iappli.path-list-boundary','high','Native restore source and preserved Phase 88 pre/post snapshots show listed-path boundaries.'),
+('iappli.helloworld-phase88','high','Owner physically confirmed menu presence, normal launch, and expected output; operation logs and separate captures were retained privately.'),
+('iappli.sd-bind-not-required-demonstrated','high','The successful controlled fixture had no added candidate SD_BIND/security records and launched through stock checks.');
+
+INSERT INTO relation VALUES
+('iappli.java-store-architecture','iappli.javasys-reconstruction','JavaSys is one part of the broader application manager state'),
+('iappli.path-list-boundary','iappli.helloworld-phase88','Candidate ADF/JAR paths had to be in the restore set for the successful run'),
+('iappli.javasys-reconstruction','iappli.helloworld-phase88','Stock reconstruction populated the successful menu entry'),
+('iappli.adf-wrapper-layout','iappli.helloworld-phase88','Candidate outer ADF wrapper was part of the tested fixture'),
+('iappli.sdf-conditional','iappli.helloworld-phase88','HelloWorld launched without SDF'),
+('iappli.sd-bind-not-required-demonstrated','iappli.helloworld-phase88','Successful case did not add app-specific SD_BIND records');
+
+-- Aggregate DTM findings already present in the public SQLite database.
+INSERT INTO finding VALUES
+('dtm.cp-model-p905i','DTM CP decoding','static_code',NULL,NULL,'MoapLTool compatibility report; recovered libdtm.so analysis','Stock CP derivation consumes fixed model label P905i; host-side --device P905i successfully decoded the physical export.','The CP model label is separate from DTM session identity and is not transmitted as a DTM command.'),
+('dtm.regular-profile-physical','DTM archive profile','handset_observed',NULL,NULL,'MoapLTool compatibility report; stock 525-byte record analysis','Existing upstream regular profile decoded and validated the P905i export without source modification.','Regular is operationally compatible for this export; it is not proven exclusive or an exhaustive Panasonic protocol classification.'),
+('dtm.javaap-coverage','Java application store','handset_observed',NULL,NULL,'MoapLTool compatibility report; aggregate OneNAND comparison','All 62 Java-store entries matched reconstructed OneNAND listing by path and size; 55 of 56 file payloads were byte-identical.','One ScratchPad differed at equal length; cause unknown. Presence does not establish restore or fresh-install support.'),
+('dtm.restore-unverified','DTM restoration','inferred',NULL,NULL,'MoapLTool compatibility report; Phases 40 and 43 follow-up','Two physical DTM restores were attempted; both accepted preparation and stopped at the same incomplete transfer. Native SD restore separately succeeded for HelloWorld in Phase 88.','Complete DTM/PDTF restoration remains unverified; this is separate from the successful native SD application installation.'),
+('dtm.ready-observation-series','DTM readiness','handset_observed',NULL,NULL,'Sanitized Phase 10 and Phase 22–25 session records','Five separate P905i ready queries returned DTM choice 3/status 0; upstream CLI reported ready=false. Each query had successful session setup and normal closure. Conditions included restart, corrected clock, UIM removal, and IC Card Lock unlock.','Status 0 meaning remains unknown; no authorization denial was observed. The UIM state at the final unlocked-lock query is not explicit.'),
+('dtm.backup-after-not-ready','DTM backup','handset_observed',NULL,NULL,'Sanitized ordinary backup transcript and pinned upstream flow analysis','After the five NOT READY queries, an ordinary upstream backup was accepted by the handset preparation/export sequence and validated on the host: 1,404 records, 72,666,382 content bytes.','The exact handset condition that allowed the backup is not isolated. One physical success does not guarantee all states or units.'),
+('dtm.path-write-ui-error','DTM backup handset UI','handset_observed',NULL,NULL,'Owner-reported handset screen; sanitized photo evidence','After the backup progress screen, the handset displayed a generic failure stating that writing to the specified path failed, then rebooted.','Destination and causal relation to the complete host export are unknown.'),
+('dtm.ready-vs-prepare-distinct','DTM readiness and backup preparation','static_code',NULL,NULL,'Pinned MoapLTool commit 2d593a2d85a2edec8e1f9be89576b584a2ebad55; sanitized physical session records','Standalone ready sends choice 2 and waits for choice 3; backup instead calls Session.prepare(0, identity), then distinct identity/export requests. Backup neither calls nor gates on standalone ready. Preserved physical records show the different outcomes.','Static source and captures do not establish whether handset-internal predicates differ, overlap, or why the responses differed. Secondary observations do not establish causality. One successful backup only.');
+INSERT INTO finding_assessment VALUES
+('dtm.cp-model-p905i','high','Stock binary dataflow and successful physical archive decode agree.'),
+('dtm.regular-profile-physical','high','Successful decode with unchanged regular implementation proves compatibility for the tested export, not exclusivity.'),
+('dtm.javaap-coverage','high','Aggregate path/size and payload comparisons against reconstructed listing; payloads remain private.'),
+('dtm.restore-unverified','high','Two physical attempts establish incomplete restoration; full DTM/PDTF restoration remains unverified.'),
+('dtm.ready-observation-series','high','Five preserved session outputs agree on choice 3/status 0 and normal cleanup; handset-condition notes are owner supplied.'),
+('dtm.backup-after-not-ready','high','Host event transcript records preparation acceptance, export terminator and completed host validation; state causality remains unresolved.'),
+('dtm.path-write-ui-error','moderate','Owner report and screen photo establish the displayed text; no evidence maps it to a specific destination.'),
+('dtm.ready-vs-prepare-distinct','high','Direct source control flow identifies distinct requests, response choices, and host acceptance rules; confidence does not extend to handset-internal predicate semantics.');
+INSERT INTO relation VALUES
+('dtm.ready-vs-prepare-distinct','dtm.ready-observation-series','explains protocol path for'),
+('dtm.ready-vs-prepare-distinct','dtm.backup-after-not-ready','explains protocol path for');
+
+-- Reconcile the aggregate DTM rows with the latest public report wording.
+UPDATE finding SET
+ source='Pinned MoapLTool commit 2d593a2d85a2edec8e1f9be89576b584a2ebad55: protocol/pdtf/panasonic.py service_device, Session.prepare, backup_capture; sanitized physical session records',
+ result='Standalone ready sends choice 2, waits for choice 3, and computes ready from status_code == 1. Backup instead calls Session.prepare(0, identity): choice 12/13 status 1, then choice 14/15 and choice 4/5 followed by choice 24 records. Backup neither calls nor gates on standalone ready. Five physical ready responses were choice 3/status 0; one backup preparation returned choice 13/status 1 and export was host-validated. Thus host paths and response choices differ; this is not one response interpreted two ways.',
+ unresolved='Static source and captures do not establish whether handset-internal predicates differ, overlap, or why the responses differed. Secondary observations (clock, UIM, IC Card Lock, accessory indication) do not establish causality. One successful backup only.'
+ WHERE id='dtm.ready-vs-prepare-distinct';
+UPDATE finding SET
+ result='The Phase 41 validated export and Phase 42 comparison found source-like values for two earlier restore-plan records and 48 source records absent from the export, all after transfer failure. Evidence is consistent with possible partial persistent restoration.',
+ unresolved='Export absence does not prove deletion; identical files do not prove rewriting; full import semantics and causal attribution remain unverified.'
+ WHERE id='dtm.restore-partial-effects';
+UPDATE finding SET
+ result='Two ordinary physical restores using the same source and unchanged upstream MoapLTool both accepted import preparation, transmitted 1,275 complete records, and stopped at fragment 20 of record 1276 after 320 of 2,037 bytes. Phase 43 usbmon independently captured the partial completion; the handset remained operational after reboot.',
+ unresolved='The device-side cause, application consumption, and persistence of received bytes remain unknown; no completed restoration is established.'
+ WHERE id='dtm.restore-repeatable-failure';
+UPDATE finding SET
+ result='Phase 43 passive usbmon recorded 149,826 packets with zero drops, submitted restore frame, 320-byte completion with status -2 after 5.000188 seconds, successful cleanup traffic, and later disconnect during reboot.',
+ unresolved='usbmon observes host-visible URBs and does not prove STALL, device-side receipt, persistent writes, or unpolled activity.'
+ WHERE id='dtm.restore-usbmon-observation';
+UPDATE finding SET source='MoapLTool compatibility report; Phases 40 and 43 follow-up'
+ WHERE id='dtm.restore-unverified';
+UPDATE finding_assessment SET basis='Direct source control flow identifies distinct requests, response choices, and host acceptance rules; preserved physical records demonstrate both outcomes. Confidence applies to the operation distinction, not handset-internal predicate semantics.' WHERE finding_id='dtm.ready-vs-prepare-distinct';
+UPDATE finding_assessment SET basis='Manifest/content comparisons show two pre-failure source-like outcomes and post-failure export absences, but ordinary handset activity and export variability remain alternatives.' WHERE finding_id='dtm.restore-partial-effects';
+UPDATE finding_assessment SET basis='Two logs match at the failed request; independent Phase 43 usbmon confirms submitted bytes and actual length. Both used the same plan and protocol source.' WHERE finding_id='dtm.restore-repeatable-failure';
+UPDATE finding_assessment SET basis='Two physical attempts establish incomplete restoration; full DTM/PDTF restoration remains unverified.' WHERE finding_id='dtm.restore-unverified';
+UPDATE finding_assessment SET basis='Passive capture reports zero drops and correlates the URB sequence; interpretation is limited to host-visible transactions.' WHERE finding_id='dtm.restore-usbmon-observation';
+UPDATE relation SET relationship='Import and export use the same validated upstream host tool but are separate capabilities' WHERE source_id='dtm.restore-repeatable-failure' AND target_id='dtm.export.host-complete';
+UPDATE relation SET relationship='Independent URB evidence corroborates the repeatable short write' WHERE source_id='dtm.restore-usbmon-observation' AND target_id='dtm.restore-repeatable-failure';

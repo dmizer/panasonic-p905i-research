@@ -1,12 +1,15 @@
 # P905i DTM restoration research — Phases 28–44
 
+**Scope note (2026-12-06):** This report concerns DTM/PDTF restoration and its reproducible partial-transfer failure. Its older references to newly authored i-appli installation being unresolved are superseded by the separate Phase 88 native SD installation and launch result. HelloWorld success does not change the DTM restore findings. See [the P905i application-system reference](firmware-analysis/IAPPLI_APPLICATION_SYSTEM.md) and [Phase 88 chronology](firmware-analysis/PHASE88_HELLOWORLD_SUCCESS.md).
+
+
 ## Current conclusion
 
 Ordinary P905i DTM export is verified with upstream MoapLTool. Restoration has been attempted twice using the same unchanged Phase 37 backup plan and upstream implementation. The handset accepted import preparation in both attempts and both attempts transmitted 1,275 complete records. Each stopped at fragment 20 of record 1276, play_log.dat, with a 2,037-byte bulk-OUT request returning 320 bytes. The failed frames were byte-identical. Phase 43's independent usbmon capture recorded 149,826 packets with zero drops and independently confirmed the submission and partial completion.
 
 The same deterministic stopping point is strong evidence that the behavior is reproducible for this source and setup. It does not identify the cause. Status -2 is consistent with timeout cancellation; it does not prove an endpoint stall, physical disconnection, handset receipt, or persistent storage. The handset remained operational after both failures.
 
-Phase 42's post-restore backup provides limited evidence consistent with partial persistent restoration: one record reverted to its Phase 37 source content and a previously absent record reappeared with source-identical content. This does not prove a completed restore, a general commit policy, or deletion/corruption. Complete restoration and the cause of the repeated transfer failure remain unresolved. Installing a newly authored i-appli also remains unresolved.
+Phase 42's post-restore backup provides limited evidence consistent with partial persistent restoration: one record reverted to its Phase 37 source content and a previously absent record reappeared with source-identical content. This does not prove a completed restore, a general commit policy, or deletion/corruption. Complete DTM restoration and the cause of the repeated transfer failure remain unresolved. New i-appli installation is addressed separately by Phase 88 and does not depend on DTM restore success.
 
 ## Chronology and corrections
 
@@ -111,6 +114,6 @@ That backup-side path-write message is distinct from restore transport failure. 
 - Persistent effects: evidence consistent with possible partial writes; no demonstrated corruption, truncation, or deletion.
 - Root cause: unresolved.
 - Post-failure operation: owner reported normal handset function after both reboots.
-- Newly authored i-appli installation: unresolved.
+- Newly authored i-appli installation is outside the DTM conclusion and was physically demonstrated through native SD restoration in Phase 88; this does not resolve DTM/PDTF restoration.
 
 No restoration-specific photos or raw captures are included. Raw captures, private backup archives, application payloads, EEPROM/NO_CLEAR_BSS contents, and detailed personal records are excluded.

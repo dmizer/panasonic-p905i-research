@@ -1,5 +1,7 @@
 # P905i HelloWorld offline installation routes
 
+**Status correction, 2026-12-06:** This report documents the route assessment before Phase 88 and its earlier negative conclusion. A physical HelloWorld installation and launch was later demonstrated on the tested P905i using a complete native SD restore fixture, stock JavaSys reconstruction, and an HTTP-form outer ADF. Read [the detailed Phase 88 chronology](PHASE88_HELLOWORLD_SUCCESS.md) before using the historical route ranking below; the successful route supersedes its former conclusion for this handset/fixture, not for other models.
+
 This pass used the recovered NOR ELF files, the preserved DoJa and P905i documentation, and existing handset observations. The handset and its storage were untouched.
 
 ## Browser to JAM

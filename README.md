@@ -31,6 +31,55 @@ Contributions, additional hardware documentation and
 collaboration with the Japanese feature-phone preservation
 community are welcome.
 
+## Breakthrough — offline HelloWorld on the P905i (December 6, 2026)
+
+We have now installed and launched a project-authored DoJa
+HelloWorld application on the physical P905i without an
+i-mode connection. The application appeared in the ordinary
+i-appli menu after stock JavaSys reconstruction and launched
+through that menu, displaying **“Hello, World!”**. This is a
+single-device, single-firmware-generation result, not a
+universal installer or a claim of compatibility with other
+Panasonic handsets.
+
+The tested route used the handset's native microSD restoration
+operation and unmodified JAM processing. It preserved native
+eligibility and trust checks; no TRUST, certificate, binding,
+SD_BIND, or SDF data was fabricated or transplanted. The
+resulting menu registration and launch were observed on the
+handset. The independent technical account, including the
+corrected chronology and evidence limits, is in the
+[application-system reference](firmware-analysis/IAPPLI_APPLICATION_SYSTEM.md)
+and the [Phase 88 report](firmware-analysis/PHASE88_HELLOWORLD_SUCCESS.md).
+
+![P905i displaying the HelloWorld output](artifacts/helloworld/hello-world-output.jpg)
+
+*Owner-provided handset photograph; orientation normalized and
+metadata removed for publication.*
+
+![P905i i-appli list showing Local ADF Test](artifacts/helloworld/application-menu.jpg)
+
+*Owner-provided handset photograph showing the application in
+the handset's ordinary i-appli menu.*
+
+The experiment was iterative. Two earlier attempts did not
+restore the candidate because its ADF/JAR paths were absent from
+the effective Path_List. After those failures, the owner
+intervened with guidance from Yuu, MoapLTool's developer, to
+trigger the stock JavaSys reconstruction behavior by reversing
+the stored checksum's final bit. The final working fixture also
+used the complete path list and an HTTP-form outer ADF URL. The
+Phase 84 `file:///` comparison and Phase 88 HTTP comparison
+support the URL form as material for this fixture, while the
+combined successful run does not isolate the checksum trigger
+as its sole cause. See the Phase 88 chronology before drawing
+causal conclusions.
+
+The application source shown in the project is a source-level
+reconstruction from the preserved class behavior; the original
+`.java` file was not retained. No application JAR or proprietary
+handset payload is distributed.
+
 ## Latest breakthrough — December 3, 2026
 
 ### Verified MoapLTool backup compatibility
@@ -112,8 +161,8 @@ The following remain unresolved:
 
 - The cause of the handset-side path-write error.
 - Complete DTM restoration; two attempts stopped at the same partial write, with possible but unproven persistent effects.
-- Offline installation of newly authored i-appli.
-- Native application deployment.
+- Repeatability and compatibility of the demonstrated HelloWorld installation path on additional P905i units or other models.
+- Independent native Linux application deployment.
 - Custom firmware deployment.
 
 No personal backup contents, raw USB captures,
@@ -147,8 +196,12 @@ The post-restore backup is consistent with some earlier restore data having pers
 
 ## Current status
 
+- **Offline HelloWorld installation and execution:** demonstrated once on the tested P905i using the Phase 88 native SD restore and stock JavaSys reconstruction path. HelloWorld appeared in the ordinary menu and displayed “Hello, World!”. See the [full application-system reference](firmware-analysis/IAPPLI_APPLICATION_SYSTEM.md) and [corrected Phase 88 chronology](firmware-analysis/PHASE88_HELLOWORLD_SUCCESS.md). This result is model/firmware specific; no universal installer is claimed.
+- **Native SD restore:** the standard operation restored the tested complete fixture and preserved stock JAM checks. Path_List membership, ordinary wrapper compatibility, and JavaSys reconstruction state mattered in the successful experiment. This does not establish that every package, handset generation, or restore tree is compatible.
+- **DTM/PDTF system restoration:** still unverified. Two earlier DTM restore experiments stopped reproducibly as described below; they are distinct from the successful native SD application experiment.
+
 - **Stock-firmware backup:** Physically validated compatibility with unmodified MoapLTool. The export recovered 1,404 records (72,666,382 content bytes, about 69.3 MiB), including internal RFS and existing Java application-management data. Host-side decoding and validation succeeded. Five standalone `ready` requests returned choice 3/status 0; backup uses a distinct choice 12/13 preparation and does not call or gate on `ready`. The handset accepted preparation and the export completed. Why those operation-specific results differed is unknown; observed clock/UIM/lock/accessory states are not established causes. The handset later displayed an unresolved path-write error. Two subsequent restores were accepted through preparation but stopped at an identical partial transfer; full restore remains unverified. See the [restoration report](P905I_DTM_RESTORATION_RESEARCH.md), [compatibility findings](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md) and the [backup how-to](P905I_MOAPLTOOL_HOWTO.md).
-- **Offline new i-appli installation:** no supported, repeatable fresh-install route has been verified. Stock microSD move/restore was demonstrated for an already-installed application; that does not establish an import route for a new package. The i-mode browser path encountered service/UIM gating. The detailed records retain observations and limits.
+- **Offline new i-appli installation:** a physical HelloWorld installation and launch was demonstrated on this P905i on 2026-12-06. The successful configuration combined a complete candidate Path_List, a stock JavaSys CRC-reconstruction trigger based on Yuu's guidance relayed by the owner, and an HTTP-form outer ADF URL. The owner intervened to add the reconstruction trigger after two ineffective attempts; one earlier attempt also used an incorrect Path_List due to a Codex staging error. See the chronology report. Repeatability across handsets and a general-purpose installer remain unestablished.
 - **Firmware and kernel analysis:** the first-stage and resident IPLs, flash layout, update architecture, candidate Linux 2.4.20 payload, initialized RAM, and 325 exported kernel symbols have been analyzed. The kernel candidate's exact boundary and some mapping details remain provisional.
 - **Native Linux execution:** no deployment route for an independently produced native application has been verified. The stock IPL emulator intentionally stops at the first unsupported MMIO read (`0xd41901e4`) rather than guessing a value.
 - **QEMU:** QEMU 10.0.13 additions provide the strict `p905i` reference machine and separate experimental labs. USB, UART, GPIO, and framebuffer lab behavior is synthetic or evidence-bounded; passing a lab regression is not proof of corresponding handset behavior.
@@ -204,9 +257,9 @@ compatible with Linux, the challenge was now to understand
 and preserve an obsolete computing platform and explore
 ways to give it a useful second life.
 
-Research began with controlled ToruCa/card-content specimens to determine how the P905i browser handles `application/x-jam`, local URLs, and ordinary links. Those experiments isolated browser prompts and errors but did not demonstrate JAM execution, package retrieval, or local installation. An owner-performed microSD move/restore then established that the handset can export and restore an existing application; the handset-generated package and binding metadata are not treated as a supported developer import format.
+Research began with controlled ToruCa/card-content specimens to determine how the P905i browser handles `application/x-jam`, local URLs, and ordinary links. Those experiments isolated browser prompts and errors but did not demonstrate JAM execution, package retrieval, or local installation. Later firmware and store analysis, native SD experiments, and owner-directed JavaSys recovery work culminated in the Phase 88 HelloWorld result. The earlier microSD move/restore findings remain relevant to existing-app storage, but are not by themselves the demonstrated new-app route.
 
-The project next mapped the i-appli store and JAM lifecycle from recovered firmware, including factory application packages, registration structures, native launch paths, and prelinked libraries. Host-only parser checks and static traces narrowed the workflow, but no supported offline path for registering an independently authored application was found. The current i-appli feasibility reports preserve this unresolved result rather than treating package-format compatibility as installation eligibility.
+The project next mapped the i-appli store and JAM lifecycle from recovered firmware, including factory application packages, JavaSys registration/order state, native ADF wrappers, launch paths, and prelinked libraries. Experiments distinguished restoration, file presence, menu registration and execution. The Phase 88 experiment then demonstrated HelloWorld registration and execution on the physical P905i while leaving stock eligibility and trust checks in place. The remaining reports document the single-device scope and unresolved portability details.
 
 Owner-provided firmware captures enabled offline IPL, flash, Linux-kernel, update, USB, and native userspace research. A candidate kernel executable span and its runtime references yielded 325 recovered exports, while the exact payload boundary remains unconfirmed. Recovered evidence also informed a QEMU system-mode board model. The strict board remains fail-stop at unsupported hardware; separate synthetic peripherals and a deterministic ARM clock renderer support isolated development without selecting stock boot paths by guessed register values.
 
@@ -221,6 +274,10 @@ Reports separate: (1) direct binary or filesystem observations, (2) static rever
 ## Contents
 
 - `firmware-analysis/` — IPL, flash, Linux kernel, USB, display/hinge, RTC/timer, native application, JAM and i-appli lifecycle research, including the [MoapLTool compatibility report](firmware-analysis/MOAPLTOOL_COMPATIBILITY.md).
+- `examples/helloworld/` — source-level reconstruction of the small DoJa program used to verify physical execution; the original Java source was not retained.
+- `tools/native_adf_layout.py` — offline inspector/builder for the documented native ADF wrapper fields; it does not install apps or supply trust or binding data.
+- [P905i i-appli application-system reference](firmware-analysis/IAPPLI_APPLICATION_SYSTEM.md) — consolidated architecture, storage formats, management lifecycle and evidence limits.
+- [Phase 88 HelloWorld success and chronology](firmware-analysis/PHASE88_HELLOWORLD_SUCCESS.md) — physical result, earlier failed attempts, owner intervention and causal limits.
 - `P905I_MOAPLTOOL_HOWTO.md` — tested ordinary backup configuration, prerequisites and limits; not a restoration guide.
 - `artifacts/moapltool/` — two sanitized, metadata-stripped handset-screen photographs with translated captions.
 - `firmware-analysis/derived/kernel-candidate/kernel-exports.tsv` — 325 recovered exports; candidate boundaries and mapping caveats are documented alongside it.
@@ -316,7 +373,8 @@ projects.
 
 Areas of particular interest include:
 
-- Offline installation of newly authored DoJa/i-appli applications.
+- Reproducing and independently verifying the Phase 88 method on additional P905i handsets or firmware revisions.
+- Documenting the remaining unknown ADF, SDF and INF fields where they affect compatibility.
 - Restoration or emulation of i-mode services on original handsets.
 - Panasonic Java application metadata and registration architecture.
 - UniPhier SoC documentation and hardware specifications.
